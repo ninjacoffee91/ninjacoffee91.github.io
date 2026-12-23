@@ -3,45 +3,437 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CodeDock</title>
-<meta name="description" content="CodeDock: aplicativo para Windows que organiza seus projetos e conversas do Claude Code em abas, com sincronização opcional pelo seu próprio Google Drive.">
+<title>CodeDock: seus projetos do Claude Code numa janela só</title>
+<meta name="description" content="CodeDock é um aplicativo gratuito para Windows e Linux que lista seus projetos do Claude Code, retoma conversas na pasta certa e roda várias ao mesmo tempo, em abas. Sincronização opcional pelo seu próprio Google Drive.">
+<link rel="canonical" href="https://ninjacoffee91.github.io/codedock/">
+<link rel="alternate" hreflang="pt-BR" href="https://ninjacoffee91.github.io/codedock/">
+<link rel="alternate" hreflang="en" href="https://ninjacoffee91.github.io/codedock/en/">
+<link rel="alternate" hreflang="x-default" href="https://ninjacoffee91.github.io/codedock/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="CodeDock: seus projetos do Claude Code numa janela só">
+<meta property="og:description" content="Projetos à esquerda, conversas em abas no centro, e um aviso quando alguma delas precisa de você.">
+<meta property="og:image" content="https://ninjacoffee91.github.io/codedock/icone.png">
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="estilo.css">
+<link rel="preload" href="assets/fonts/BarlowCondensed-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/downloads.js"></script>
+<script src="assets/site.js"></script>
 </head>
 <body>
-<main>
-  <header>
-    <img src="icone.png" alt="">
-    <div>
-      <h1>CodeDock</h1>
-      <p>Seus projetos e conversas do Claude Code, organizados num só lugar.</p>
-    </div>
-  </header>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-  <p>O CodeDock é um aplicativo gratuito para Windows que lista os projetos em que você usa o <a href="https://claude.com/claude-code">Claude Code</a> e permite abrir, continuar e retomar conversas em abas, cada uma na pasta certa. Ele roda inteiramente no seu computador.</p>
-
-  <h2>O que ele faz</h2>
-  <ul>
-    <li>Mostra seus projetos à esquerda e abre o Claude Code em abas no centro, em modo terminal ou em modo conversa.</li>
-    <li>Retoma conversas anteriores de cada projeto, com título e data.</li>
-    <li>Exibe e edita as instruções, agentes, comandos e configurações de cada projeto.</li>
-    <li>Fica na bandeja do sistema e pode iniciar junto com o Windows.</li>
-  </ul>
-
-  <h2>Sincronização com o Google Drive (opcional)</h2>
-  <p>Se você quiser continuar um trabalho em outro computador, o CodeDock pode enviar as conversas e os arquivos que você escolher, projeto por projeto, para uma pasta chamada <strong>CodeDock</strong> no <strong>seu próprio Google Drive</strong>. No outro computador, você conecta a mesma conta e traz o projeto.</p>
-  <div class="destaque">
-    <p>O CodeDock só consegue ver e alterar os arquivos que ele mesmo criou no seu Drive. Ele não tem acesso aos seus outros arquivos, e nada passa por servidores do desenvolvedor.</p>
+<div class="lang-hint" id="lang-hint" hidden lang="en">
+  <div class="wrap">
+    <p>This page is also available in English. <a href="en/" data-set-lang="en">Read it in English</a></p>
+    <button type="button">Close</button>
   </div>
-  <p>Detalhes sobre quais dados são usados e como desconectar estão na <a href="privacidade.html">Política de Privacidade</a>.</p>
+</div>
 
-  <h2>Contato</h2>
-  <p>Dúvidas, sugestões ou problemas: <a href="mailto:ninjacoffee91@gmail.com">ninjacoffee91@gmail.com</a>.</p>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icone.png" alt="" width="32" height="32">CodeDock</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#recursos">Recursos</a>
+      <a href="#comparativo">Comparativo</a>
+      <a href="#privacidade">Privacidade</a>
+      <a href="#download">Download</a>
+      <span class="lang">
+        <a href="./" aria-current="true" lang="pt-BR" data-set-lang="pt">Português</a>
+        <a href="en/" lang="en" hreflang="en" data-set-lang="en">English</a>
+      </span>
+    </nav>
+  </div>
+</header>
 
-  <footer>
-    CodeDock é desenvolvido por NinjaCoffee91, no Brasil. Não é um produto da Anthropic nem do Google.
-    · <a href="privacidade.html">Política de Privacidade</a>
-  </footer>
+<main id="conteudo">
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Seus projetos do Claude Code numa janela só.</h1>
+    <p class="lead">O CodeDock lista seus projetos, retoma qualquer conversa na pasta certa e roda várias ao mesmo tempo, em abas. Quando uma delas precisa de você, ele avisa.</p>
+    <div class="actions">
+      <a class="btn btn-main" href="#download" data-dl="windows" data-dl-soft>Baixar para Windows<small data-dl-meta>Instalador .exe</small></a>
+      <a class="btn btn-alt" href="#download" data-dl="linux" data-dl-soft>Baixar para Linux<small data-dl-meta>Pacote .deb</small></a>
+    </div>
+    <p class="fine">Gratuito. Versão <span data-version>1.15.2</span>. Precisa do Claude Code instalado.</p>
+
+    <div class="stage">
+      <div class="app" role="img" aria-label="A janela do CodeDock: projetos à esquerda, conversas em abas no centro. Na aba aberta, o Claude corrigiu um arquivo e pede permissão para rodar os testes; a aba mostra o selo esperando você.">
+        <div class="app-title" aria-hidden="true">
+          <img src="favicon.png" alt=""><span data-live-title>(1) CodeDock</span><span class="win">– ▢ ✕</span>
+        </div>
+        <div class="app-body" aria-hidden="true">
+          <aside class="app-side">
+            <div class="wait on">Esperando você <b>1</b></div>
+            <div class="side-tabs"><span class="is">Projetos</span><span>Conversas 14</span></div>
+            <ul class="projects">
+              <li class="open sel">loja-online <span class="dot"></span><small>C:\Projetos\loja-online</small></li>
+              <li class="open">api-pagamentos <span class="star">★</span><small>C:\Projetos\api-pagamentos</small></li>
+              <li>blog-pessoal<small>D:\Sites\blog-pessoal</small></li>
+              <li>app-mobile<small>C:\Projetos\app-mobile</small></li>
+              <li>scripts-backup<small>C:\Users\voce\scripts</small></li>
+            </ul>
+            <div class="side-foot"><span class="dot"></span>Claude Code instalado, 2 contas</div>
+          </aside>
+          <div class="app-main">
+            <div class="tabs">
+              <span class="tab is">Corrigir o frete <span class="badge waiting" data-live-badge data-working="trabalhando">esperando você</span></span>
+              <span class="tab">Testes de webhook <span class="badge done">terminou</span></span>
+              <span class="tab">Novo post <span class="badge agy">Antigravity</span></span>
+            </div>
+            <div class="chat">
+              <div class="msg-user" data-step="1">Corrija o cálculo do frete no checkout e rode os testes.</div>
+              <div class="msg-ai" data-step="2">O desconto estava sendo aplicado depois do frete. Ajustei a ordem em <code>frete.js</code>.</div>
+              <div class="tool" data-step="3"><span>Editar src/checkout/frete.js</span><span class="add">+12</span><span class="del">−4</span></div>
+              <div class="ask" data-step="4">
+                <p>Permitir que o Claude rode <code>npm test</code>?</p>
+                <div class="opts"><span class="yes">Permitir</span><span>Permitir sempre nesta conversa</span><span>Negar</span></div>
+              </div>
+            </div>
+            <div class="app-bottom">
+              <span class="seg"><span>Terminal</span><span class="is">Conversa</span></span>
+              <span>Interromper</span><span>Compactar</span>
+              <span class="sp">Conta principal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="recursos">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Feito para quem tem muitas conversas abertas.</h2>
+      <p>O Claude Code continua o mesmo. O CodeDock organiza tudo em volta dele: projetos, conversas, contas e computadores.</p>
+    </div>
+
+    <article class="feature">
+      <div class="feature-text">
+        <h3>Volte para qualquer conversa em um clique</h3>
+        <p>Os projetos ficam à esquerda. Escolha um e veja as conversas dele, separadas por dia e com a hora da última mensagem. O clique retoma a conversa já na pasta certa.</p>
+        <ul>
+          <li>Categorias, favoritos e busca com a tecla <kbd>/</kbd>.</li>
+          <li>As abas continuam rodando se você fechar a janela e voltam como estavam.</li>
+          <li>Versões de uma conversa (cópias e <code>/fork</code>) aparecem numa linha só.</li>
+        </ul>
+      </div>
+      <div class="mini" aria-hidden="true">
+        <div class="group">Hoje</div>
+        <div class="row"><span class="grow">Corrigir o frete</span><span class="muted">hoje, 14:32</span></div>
+        <div class="row"><span class="grow">Revisar as rotas da API</span><span class="badge done">2 versões</span></div>
+        <div class="group">Ontem</div>
+        <div class="row"><span class="grow">Migrar o banco para Postgres</span><span class="muted">ontem, 18:40</span></div>
+        <div class="row"><span class="grow">Página de login</span><span class="badge agy">de notebook</span></div>
+      </div>
+    </article>
+
+    <article class="feature">
+      <div class="feature-text">
+        <h3>Terminal ou conversa em balões</h3>
+        <p>Cada aba pode ser o terminal de sempre ou a mesma conversa em balões, com respostas formatadas e edições mostrando as diferenças. Dá para alternar a qualquer momento sem perder nada.</p>
+        <ul>
+          <li>Pedidos de permissão viram botões: permitir, permitir sempre ou negar.</li>
+          <li>Arraste arquivos ou cole um print direto na conversa.</li>
+          <li>Escolha o modelo e o modo: pedir permissão, aceitar edições, planejar ou automático.</li>
+        </ul>
+      </div>
+      <div class="mini" aria-hidden="true">
+        <div class="row"><span class="seg"><span>Terminal</span><span class="is">Conversa</span></span><span class="grow"></span><span class="muted">Aceitar edições</span></div>
+        <div class="row" style="font-family: var(--mono); font-size: 12px;"><span class="grow">Editar src/rotas/pedidos.ts</span><span style="color: var(--app-live)">+31</span><span style="color: var(--app-danger)">−9</span></div>
+        <div class="ask" style="max-width: none;">
+          <p>Plano pronto: dividir <code>pedidos.ts</code> em três módulos.</p>
+          <div class="opts"><span class="yes">Aprovar e executar</span><span>Continuar planejando</span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="feature">
+      <div class="feature-text">
+        <h3>Ele chama você quando precisa</h3>
+        <p>Cada aba mostra o que está acontecendo. O botão "Esperando você" junta as conversas paradas de todos os projetos e leva direto a elas.</p>
+        <ul>
+          <li>Selos de estado: trabalhando, esperando você, terminou, limite e erro.</li>
+          <li>Com a janela fora de foco, o sistema avisa só quando uma conversa espera por você.</li>
+          <li>Silencie os avisos de um projeto quando quiser.</li>
+        </ul>
+      </div>
+      <div class="mini" aria-hidden="true">
+        <div class="row"><span class="grow">Esperando você</span><span class="badge waiting">3</span></div>
+        <div class="row"><span class="grow">loja-online: Corrigir o frete</span><span class="badge waiting">esperando você</span></div>
+        <div class="row"><span class="grow">api-pagamentos: Testes de webhook</span><span class="badge work">trabalhando</span></div>
+        <div class="row"><span class="grow">blog-pessoal: Novo post</span><span class="badge done">terminou</span></div>
+        <div class="row"><span class="grow">app-mobile: Tela de cadastro</span><span class="badge limit">limite</span></div>
+      </div>
+    </article>
+
+    <article class="feature">
+      <div class="feature-text">
+        <h3>Claude Code e Antigravity lado a lado</h3>
+        <p>Se você também usa o Antigravity CLI, do Google, as conversas dos dois aparecem juntas no mesmo projeto. Uma conversa pode passar de um agente para o outro levando o histórico.</p>
+        <ul>
+          <li>Chegou ao limite de uso? O botão "Continuar com o outro agente" aparece na própria aba.</li>
+          <li>As mesmas instruções nos dois agentes, com <code>AGENTS.md</code> e <code>CLAUDE.md</code> ligados.</li>
+        </ul>
+      </div>
+      <div class="mini" aria-hidden="true">
+        <div class="row"><span class="grow">Tela de cadastro</span><span class="badge limit">limite</span></div>
+        <div class="pc">
+          <span class="muted">Esta conta chegou ao limite de uso.</span>
+          <span class="btnish">Continuar com o outro agente</span>
+        </div>
+        <div class="row"><span class="grow">Tela de cadastro (continuação)</span><span class="badge agy">Antigravity</span></div>
+      </div>
+    </article>
+
+    <article class="feature">
+      <div class="feature-text">
+        <h3>Várias contas sem confusão</h3>
+        <p>Crie contas extras do Claude Code sem pedir administrador e escolha qual conta cada projeto usa. O login é feito pelo próprio Claude Code: o CodeDock não vê senha nem guarda chaves.</p>
+        <ul>
+          <li>Veja quanto cada conta já usou na janela de 5 horas e na da semana.</li>
+          <li>Tokens por dia, por projeto ou por modelo, contados das conversas no seu computador.</li>
+          <li>Mova uma conversa para outra conta, com opção de desfazer.</li>
+        </ul>
+      </div>
+      <div class="mini" aria-hidden="true">
+        <div class="pc">
+          <b>Conta principal</b>
+          <span class="muted">Janela de 5 horas: 62%</span><div class="bar warn"><i style="width: 62%"></i></div>
+          <span class="muted">Semana: 35%</span><div class="bar"><i style="width: 35%"></i></div>
+        </div>
+        <div class="pc">
+          <b>claude-b</b>
+          <span class="muted">Janela de 5 horas: 12%</span><div class="bar"><i style="width: 12%"></i></div>
+          <span class="muted">Semana: 48%</span><div class="bar"><i style="width: 48%"></i></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="feature">
+      <div class="feature-text">
+        <h3>Continue em outro computador</h3>
+        <p>Comece no notebook do trabalho e continue em casa. O CodeDock envia, projeto por projeto, as conversas e os arquivos que você escolher para uma pasta no seu Google Drive.</p>
+        <ul>
+          <li>Ele só enxerga os arquivos que ele mesmo criou no seu Drive.</li>
+          <li>Ou abra os projetos de outro computador direto pela rede, com conexão criptografada e pareamento por código.</li>
+          <li>Avisa quando a conversa já está aberta no outro computador.</li>
+        </ul>
+      </div>
+      <div class="mini" aria-hidden="true">
+        <div class="split">
+          <div class="pc"><b>Notebook</b><span class="muted">loja-online</span><span class="badge done" style="justify-self: start">enviado</span></div>
+          <div class="pc"><b>Desktop de casa</b><span class="muted">loja-online</span><span class="badge agy" style="justify-self: start">de notebook</span></div>
+        </div>
+        <div class="pc">
+          <span>Esta conversa está aberta no Notebook.</span>
+          <span class="muted">Abrir só para ler ou abrir mesmo assim.</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="feature">
+      <div class="feature-text">
+        <h3>Nenhuma conversa se perde</h3>
+        <p>O Claude Code apaga conversas antigas depois de um tempo. Se você quiser, o CodeDock guarda uma cópia compactada de todas, só no seu computador.</p>
+        <ul>
+          <li>Conversas apagadas pelo Claude Code continuam na lista, com o selo "arquivada".</li>
+          <li>Restaure uma conversa arquivada para continuar de onde parou.</li>
+          <li>O que você exclui vai para uma lixeira de 30 dias, com "Desfazer".</li>
+        </ul>
+      </div>
+      <div class="mini" aria-hidden="true">
+        <div class="row"><span class="grow">Refatorar o carrinho</span><span class="badge agy">arquivada</span></div>
+        <div class="pc">
+          <span class="muted">Última mensagem em 12/08. Só leitura.</span>
+          <span class="btnish">Restaurar para continuar</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="more">
+      <h3>E também</h3>
+      <ul>
+        <li>Edite o <code>CLAUDE.md</code>, os agentes, os comandos e as skills de cada projeto numa aba, com pré-visualização.</li>
+        <li>Um balão mostra qual agente do projeto está trabalhando agora.</li>
+        <li>Ícone na bandeja para abrir, parar e iniciar junto com o sistema.</li>
+        <li>Abra o projeto no VS Code, no Windows Terminal ou na pasta com um clique.</li>
+        <li>Lista compacta para quem tem muitos projetos.</li>
+        <li>Projeto novo a partir de qualquer pasta, até uma criada na hora.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="compare" id="comparativo">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Por que não só o app do Claude ou o terminal?</h2>
+      <p>O CodeDock não substitui nenhum dos dois: ele usa o Claude Code que você já tem. O que ele acrescenta é o que falta quando você trabalha com muitos projetos, várias contas e mais de um computador.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="vs">
+        <caption class="sr">Comparação entre o CodeDock, o app do Claude e o Claude Code no terminal</caption>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col" class="us">CodeDock</th>
+            <th scope="col">App do Claude <span>aba Code</span></th>
+            <th scope="col">Claude Code <span>no terminal</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Várias contas do Claude, cada projeto com a sua</th>
+            <td class="us" data-label="CodeDock"><b class="yes">Sim</b></td>
+            <td data-label="App do Claude"><span class="no">Uma conta por vez</span></td>
+            <td data-label="Terminal"><span class="part">À mão, cada conta com uma lista separada</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Levar conversas e arquivos para outro computador e continuar lá, com o primeiro desligado</th>
+            <td class="us" data-label="CodeDock"><b class="yes">Sim, pelo seu Google Drive</b></td>
+            <td data-label="App do Claude"><span class="no">Não</span></td>
+            <td data-label="Terminal"><span class="no">Não, só copiando arquivos à mão</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Guardar as conversas que o Claude Code apaga na limpeza automática</th>
+            <td class="us" data-label="CodeDock"><b class="yes">Sim</b></td>
+            <td data-label="App do Claude"><span class="no">Não</span></td>
+            <td data-label="Terminal"><span class="no">Não</span></td>
+          </tr>
+          <tr>
+            <th scope="row">A mesma conversa no terminal ou em balões, trocando a qualquer momento</th>
+            <td class="us" data-label="CodeDock"><b class="yes">Sim</b></td>
+            <td data-label="App do Claude"><span class="part">Só a interface do app</span></td>
+            <td data-label="Terminal"><span class="part">Só o terminal</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Claude Code e Antigravity na mesma lista, passando a conversa de um para o outro</th>
+            <td class="us" data-label="CodeDock"><b class="yes">Sim</b></td>
+            <td data-label="App do Claude"><span class="no">Não</span></td>
+            <td data-label="Terminal"><span class="no">Não</span></td>
+          </tr>
+          <tr>
+            <th scope="row">"Esperando você" com todos os projetos, contas e computadores num lugar só</th>
+            <td class="us" data-label="CodeDock"><b class="yes">Sim</b></td>
+            <td data-label="App do Claude"><span class="part">Das sessões do app, numa conta</span></td>
+            <td data-label="Terminal"><span class="part">Das sessões em segundo plano, uma lista por conta</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Limites de uso de todas as contas lado a lado</th>
+            <td class="us" data-label="CodeDock"><b class="yes">Sim</b></td>
+            <td data-label="App do Claude"><span class="no">Uma conta só</span></td>
+            <td data-label="Terminal"><span class="part">Uma conta por vez, com <code>/usage</code></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="vs-note">Comparação de dezembro de 2026, feita com a documentação do Claude Code e com pedidos ainda abertos no GitHub da Anthropic: <a href="https://github.com/anthropics/claude-code/issues/18435">várias contas no app</a>, <a href="https://github.com/anthropics/claude-code/issues/31992">continuar em outro computador</a> e <a href="https://github.com/anthropics/claude-code/issues/59248">conversas apagadas na limpeza</a>. O app do Claude também faz coisas que o CodeDock não faz, como sessões na nuvem, conexão por SSH e worktrees. Se algo aqui ficar desatualizado, <a href="mailto:ninjacoffee91@gmail.com">avise</a>.</p>
+  </div>
+</section>
+
+<section class="privacy" id="privacidade">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Roda no seu computador. Fica no seu computador.</h2>
+      <p>O CodeDock não depende de servidor do desenvolvedor, não pede cadastro e não coleta dados. Nada é enviado para a internet além do que o próprio Claude Code já envia.</p>
+    </div>
+    <div class="facts">
+      <div>
+        <h3>Só no endereço local</h3>
+        <p>O painel funciona em <code>127.0.0.1</code>, visível apenas para o seu computador. O acesso de outro computador vem desligado e só aceita aparelhos pareados.</p>
+      </div>
+      <div>
+        <h3>Sem estatísticas</h3>
+        <p>Nenhum rastreador, nenhuma estatística de uso, nenhum dado enviado ao desenvolvedor.</p>
+      </div>
+      <div>
+        <h3>Seu Drive, só a pasta dele</h3>
+        <p>A sincronização é opcional e usa a permissão <code>drive.file</code>: o CodeDock só vê os arquivos que ele mesmo criou.</p>
+      </div>
+    </div>
+    <p class="more-link"><a href="privacidade.html">Leia a política de privacidade completa</a></p>
+  </div>
+</section>
+
+<section class="download" id="download">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Baixe o CodeDock</h2>
+      <p>Versão <span data-version>1.15.2</span>, gratuita. Você precisa do Claude Code instalado e funcionando; o Antigravity é opcional.</p>
+    </div>
+    <div class="berths">
+      <div class="berth first" id="berth-windows">
+        <h3>Windows</h3>
+        <dl>
+          <dt>Sistema</dt><dd>Windows 10 ou 11, 64 bits</dd>
+          <dt>Arquivo</dt><dd><span data-dl-file="windows">CodeDock-1.15.2-instalador-win64.exe</span></dd>
+          <dt>Tamanho</dt><dd><span data-dl-size="windows">114 MB</span></dd>
+        </dl>
+        <p class="note">Instala só para você, sem administrador, ou para todos os usuários. Para atualizar, rode o instalador da versão nova.</p>
+        <a class="btn btn-main" href="#download" data-dl="windows">Baixar o instalador<small data-dl-meta>Instalador .exe</small></a>
+      </div>
+      <div class="berth" id="berth-linux">
+        <h3>Linux</h3>
+        <dl>
+          <dt>Sistema</dt><dd>Ubuntu 24.04 e derivados (Zorin OS, Mint, Debian), 64 bits</dd>
+          <dt>Arquivo</dt><dd><span data-dl-file="linux">codedock_1.15.2_amd64.deb</span></dd>
+          <dt>Tamanho</dt><dd><span data-dl-size="linux">124 MB</span></dd>
+        </dl>
+        <p class="note">Versão em fase de testes. Instale com dois cliques ou com <code>sudo apt install ./codedock_*.deb</code>.</p>
+        <a class="btn btn-alt" href="#download" data-dl="linux">Baixar o pacote .deb<small data-dl-meta>Pacote .deb</small></a>
+      </div>
+    </div>
+    <p class="fine">O instalador do Windows ainda não tem assinatura digital, por isso o Windows pode mostrar o aviso "O Windows protegeu o computador". Para continuar, clique em "Mais informações" e depois em "Executar assim mesmo".</p>
+  </div>
+</section>
+
+<section class="faq" id="perguntas">
+  <div class="wrap">
+    <div class="section-head"><h2>Perguntas frequentes</h2></div>
+    <div class="faq-list">
+      <details>
+        <summary>Quanto custa?</summary>
+        <p>Nada. O CodeDock é gratuito. O Claude Code continua usando a sua própria assinatura ou conta da Anthropic.</p>
+      </details>
+      <details>
+        <summary>Preciso ter o Claude Code instalado?</summary>
+        <p>Sim. O CodeDock usa o Claude Code que já está no seu computador e não substitui nenhuma parte dele. Se ele não for encontrado, o CodeDock mostra o instalador oficial.</p>
+      </details>
+      <details>
+        <summary>O CodeDock é da Anthropic ou do Google?</summary>
+        <p>Não. É um projeto independente, desenvolvido por Cainã Godoy (<a href="https://github.com/ninjacoffee91">@NinjaCoffee91</a>), no Brasil. Claude é marca da Anthropic e Antigravity é marca do Google.</p>
+      </details>
+      <details>
+        <summary>O CodeDock lê minha senha ou minhas chaves de acesso?</summary>
+        <p>Não. O login é feito pelo próprio Claude Code e pelo próprio Antigravity, nas telas deles. O CodeDock não lê, não copia e não guarda essas credenciais.</p>
+      </details>
+      <details>
+        <summary>Funciona no Linux?</summary>
+        <p>Sim, pelo pacote .deb, feito para o Ubuntu 24.04 e derivados. A versão para Linux ainda está em fase de testes.</p>
+      </details>
+      <details>
+        <summary>Onde ficam os meus dados?</summary>
+        <p>No seu computador. Se você ligar a sincronização, as conversas e os arquivos que escolher vão para uma pasta no seu próprio Google Drive, direto do seu computador. Veja a <a href="privacidade.html">política de privacidade</a>.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
 </main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>CodeDock é desenvolvido por Cainã Godoy (<a href="https://github.com/ninjacoffee91">@NinjaCoffee91</a>), no Brasil. Não é um produto da Anthropic nem do Google.</p>
+    <nav aria-label="Rodapé">
+      <a href="privacidade.html">Política de privacidade</a>
+      <a href="mailto:ninjacoffee91@gmail.com">ninjacoffee91@gmail.com</a>
+      <a href="en/" lang="en" hreflang="en" data-set-lang="en">English</a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>
