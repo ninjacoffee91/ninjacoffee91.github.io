@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
 <title>CodeDock: all your Claude Code projects in one window</title>
 <meta name="description" content="CodeDock is a free desktop app for Windows and Linux that lists your Claude Code projects, resumes conversations in the right folder and runs several at once in tabs. Optional sync through your own Google Drive.">
 <link rel="canonical" href="https://ninjacoffee91.github.io/codedock/en/">
@@ -17,6 +18,7 @@
 <meta property="og:image" content="https://ninjacoffee91.github.io/codedock/icone.png">
 <link rel="icon" href="../favicon.png">
 <link rel="preload" href="../assets/fonts/BarlowCondensed-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+<script src="../../assets/common.js"></script>
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/downloads.js"></script>
 <script src="../assets/site.js"></script>
@@ -39,6 +41,10 @@
       <a href="#compare">Compare</a>
       <a href="#privacy">Privacy</a>
       <a href="#download">Download</a>
+      <button class="theme-btn" type="button" data-theme-toggle>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      </button>
       <span class="lang">
         <a href="../" lang="pt-BR" hreflang="pt-BR" data-set-lang="pt">Português</a>
         <a href="./" aria-current="true" lang="en" data-set-lang="en">English</a>
@@ -435,6 +441,7 @@
     <nav aria-label="Footer">
       <a href="privacy.html">Privacy policy</a>
       <a href="mailto:ninjacoffee91@gmail.com">ninjacoffee91@gmail.com</a>
+      <a href="../../">More projects</a>
       <a href="../" lang="pt-BR" hreflang="pt-BR" data-set-lang="pt">Português</a>
     </nav>
   </div>

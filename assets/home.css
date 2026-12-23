@@ -1,0 +1,299 @@
+/* Página de apresentação de Cainã Godoy (@NinjaCoffee91). Cores tiradas do avatar. */
+
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../codedock/assets/fonts/BarlowCondensed-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../codedock/assets/fonts/BarlowCondensed-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Silkscreen";
+  src: url("fonts/Silkscreen-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  /* Escuro (padrão): a noite do avatar */
+  color-scheme: dark;
+  --bg: #130B23;          /* fundo do avatar */
+  --bg-2: #1A1030;        /* seções alternadas */
+  --surface: #211540;     /* cartões */
+  --line: #33285E;        /* bordas, a grade do avatar */
+  --text: #EEE8F7;
+  --muted: #B3A8CC;
+  --cyan: #4BD6EE;        /* o anel neon */
+  --accent: #4BD6EE;      /* links e marcas; no claro fica mais escuro para ter contraste */
+  --peach: #F9C79B;       /* o vapor do café */
+  --pink: #E669AC;        /* detalhes neon */
+  --grid: rgba(230, 105, 172, 0.55);
+  --glow: rgba(75, 214, 238, 0.35);
+  --btn-ink: #0C0718;
+
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --pixel: "Silkscreen", var(--display);
+  --ui: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Noto Sans", sans-serif;
+
+  --wrap: 68rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F6F1FB;
+  --bg-2: #EEE6F7;
+  --surface: #FFFFFF;
+  --line: #D9CDEA;
+  --text: #1E1438;
+  --muted: #5B5175;
+  --accent: #086A80;
+  --peach: #A4521C;
+  --pink: #B0307A;
+  --grid: rgba(176, 48, 122, 0.32);
+  --glow: rgba(75, 214, 238, 0.45);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  font-family: var(--ui);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+
+.skip {
+  position: absolute; left: 1rem; top: -4rem; z-index: 10;
+  padding: 0.6rem 1rem; background: var(--cyan); color: var(--btn-ink); font-weight: 600;
+}
+.skip:focus { top: 1rem; }
+
+h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 0.98; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(2.25rem, 4.6vw, 3.4rem); }
+
+/* ---------- Cabeçalho ---------- */
+
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 1.5rem; min-height: 4.5rem; }
+.brand {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  color: var(--text); text-decoration: none;
+  font-family: var(--display); font-weight: 800; font-size: 1.5rem;
+}
+.brand img { width: 2rem; height: 2rem; border-radius: 50%; }
+.nav { display: flex; align-items: center; gap: 1.3rem; margin-left: auto; flex-wrap: wrap; }
+.nav > a { color: var(--muted); text-decoration: none; }
+.nav > a:hover { color: var(--text); text-decoration: underline; }
+
+.tools { display: inline-flex; align-items: center; gap: 0.8rem; margin-left: auto; }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
+.lang a { padding: 0.2rem 0.75rem; border-radius: 999px; font-size: 0.9rem; color: var(--muted); text-decoration: none; }
+.lang a:hover { color: var(--text); }
+.lang a[aria-current="true"] { background: var(--text); color: var(--bg); }
+
+.theme-btn {
+  display: inline-grid; place-items: center;
+  width: 2.1rem; height: 2.1rem; padding: 0;
+  border-radius: 999px; border: 1px solid var(--line);
+  background: none; color: var(--muted); cursor: pointer;
+}
+.theme-btn:hover { color: var(--text); border-color: var(--muted); }
+.theme-btn svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.theme-btn .i-moon { display: none; }
+:root[data-theme="light"] .theme-btn .i-sun { display: none; }
+:root[data-theme="light"] .theme-btn .i-moon { display: block; }
+
+@media (max-width: 44rem) {
+  .top .wrap { flex-wrap: wrap; padding-top: 0.8rem; padding-bottom: 0.8rem; gap: 0.8rem; }
+  .nav { margin-left: 0; width: 100%; gap: 0.6rem 1rem; }
+}
+
+.lang-hint { background: var(--bg-2); border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.lang-hint .wrap { display: flex; gap: 1rem; align-items: center; padding-top: 0.6rem; padding-bottom: 0.6rem; }
+.lang-hint button {
+  margin-left: auto; background: none; color: var(--text); font: inherit; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 6px; padding: 0.15rem 0.6rem;
+}
+
+/* ---------- Apresentação: o avatar sobre a grade neon ---------- */
+
+.intro {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(3.5rem, 9vw, 6rem) 0 clamp(8rem, 18vw, 12rem);
+  isolation: isolate;
+}
+/* A grade em perspectiva do fundo do avatar: o único efeito da página.
+   Ela fica numa faixa própria, abaixo do conteúdo, com o horizonte no topo da faixa. */
+.intro::before {
+  content: "";
+  position: absolute;
+  left: -40%; right: -40%; bottom: 0;
+  height: clamp(12rem, 30vw, 20rem);
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 64px 40px;
+  background-position: center bottom;
+  transform: perspective(260px) rotateX(48deg);
+  transform-origin: bottom center;
+  -webkit-mask-image: linear-gradient(to top, #000 15%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 15%, transparent 100%);
+}
+/* O horizonte, no tom do vapor do café, logo acima da grade */
+.intro::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  bottom: calc(clamp(12rem, 30vw, 20rem) * 0.36);
+  height: 2px;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent, var(--peach) 30%, var(--pink) 70%, transparent);
+  opacity: 0.5;
+  filter: blur(0.5px);
+}
+
+.intro .wrap {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 4.5rem);
+  align-items: center;
+}
+.avatar {
+  width: clamp(9rem, 26vw, 17rem);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--cyan), 0 0 48px 6px var(--glow);
+}
+.handle {
+  font-family: var(--pixel);
+  font-size: clamp(1rem, 1.8vw, 1.3rem);
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+.intro h1 { font-size: clamp(2.5rem, 5.4vw, 4.4rem); line-height: 1.02; margin: 0.6rem 0 0; max-width: 13em; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+.btn {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  min-height: 3rem; padding: 0.5rem 1.3rem;
+  border-radius: 10px; border: 2px solid transparent;
+  font-weight: 600; text-decoration: none;
+}
+.btn-main { background: var(--cyan); color: var(--btn-ink); }
+.btn-main:hover { background: #7BE3F4; }
+.btn-alt { border-color: var(--line); color: var(--text); }
+.btn-alt:hover { border-color: var(--accent); }
+.btn svg { width: 1.15rem; height: 1.15rem; fill: currentColor; }
+
+@media (max-width: 44rem) {
+  .intro .wrap { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Sobre mim ---------- */
+
+.about { border-top: 1px solid var(--line); }
+.about h2 { margin-bottom: 1.8rem; }
+.about-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+.about-text p { font-size: 1.15rem; max-width: 34em; }
+.about-text p + p { margin-top: 1rem; color: var(--muted); }
+/* A crença sobre a IA: a frase que a seção quer deixar */
+.belief {
+  margin: 0;
+  padding: 0.2rem 0 0.2rem 1.4rem;
+  border-left: 3px solid var(--peach);
+}
+.belief p {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  line-height: 1.2;
+}
+@media (max-width: 52rem) {
+  .about-body { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Projetos ---------- */
+
+section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+.projects { background: var(--bg-2); border-top: 1px solid var(--line); }
+.section-head { margin-bottom: 2.2rem; max-width: 40rem; }
+.section-head p { color: var(--muted); margin-top: 0.8rem; font-size: 1.1rem; }
+
+.project {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--cyan);
+  border-radius: 14px;
+}
+.project + .project { margin-top: 1.2rem; }
+.project img { width: 4.5rem; height: 4.5rem; border-radius: 16px; }
+.project h3 { font-size: clamp(2rem, 3.4vw, 2.6rem); }
+.project .tagline { font-weight: 600; margin-top: 0.4rem; }
+.project .desc { color: var(--muted); margin-top: 0.7rem; max-width: 42em; }
+.project ul {
+  list-style: none; padding: 0; margin: 1.1rem 0 0;
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+}
+.project li {
+  font-size: 0.9rem;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.project .go { display: inline-block; margin-top: 1.3rem; font-weight: 600; }
+
+/* Próximo projeto: ainda passando o café */
+.project.soon { border-left-color: var(--peach); border-style: dashed; border-left-style: solid; background: transparent; }
+.project.soon .cup {
+  width: 4.5rem; height: 4.5rem;
+  display: grid; place-items: center;
+  border-radius: 16px;
+  border: 1px dashed var(--line);
+  color: var(--peach);
+}
+.project.soon .cup svg { width: 2.2rem; height: 2.2rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.project.soon h3 { font-size: clamp(1.6rem, 2.6vw, 2rem); font-weight: 600; }
+
+@media (max-width: 36rem) {
+  .project { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Contato e rodapé ---------- */
+
+.contact p { color: var(--muted); max-width: 36em; margin-top: 0.8rem; }
+.contact .links { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.5rem; }
+
+.foot { border-top: 1px solid var(--line); padding: 2rem 0; color: var(--muted); font-size: 0.95rem; }
+.foot .wrap { display: flex; flex-wrap: wrap; gap: 0.8rem 2rem; }
+.foot nav { display: flex; gap: 1.3rem; margin-left: auto; }

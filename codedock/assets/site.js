@@ -1,4 +1,5 @@
-/* CodeDock: comportamento do site. Carregado no <head>, depois de downloads.js. */
+/* CodeDock: downloads e abertura animada. Carregado no <head>, depois de downloads.js.
+   Tema e aviso de idioma ficam em /assets/common.js. */
 (function () {
   "use strict";
 
@@ -10,14 +11,6 @@
   var T = isPt
     ? { soon: "Em breve", waitTitle: "(1) CodeDock" }
     : { soon: "Coming soon", waitTitle: "(1) CodeDock" };
-
-  function store(key, value) {
-    try {
-      if (value === undefined) return window.localStorage.getItem(key);
-      window.localStorage.setItem(key, value);
-    } catch (e) { return null; }
-    return null;
-  }
 
   function ready(fn) {
     if (document.readyState !== "loading") fn();
@@ -79,25 +72,6 @@
     }
   }
 
-  /* Aviso discreto quando o navegador está em outro idioma. Nunca redireciona. */
-  function setupLanguageHint() {
-    Array.prototype.forEach.call(document.querySelectorAll("[data-set-lang]"), function (a) {
-      a.addEventListener("click", function () { store("codedock-lang", a.getAttribute("data-set-lang")); });
-    });
-
-    var hint = document.getElementById("lang-hint");
-    if (!hint || store("codedock-lang") || store("codedock-lang-hint")) return;
-    var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
-    var prefersPt = String(langs[0] || "").toLowerCase().indexOf("pt") === 0;
-    if (prefersPt === isPt) return;
-    hint.hidden = false;
-    var close = hint.querySelector("button");
-    if (close) close.addEventListener("click", function () {
-      hint.hidden = true;
-      store("codedock-lang-hint", "1");
-    });
-  }
-
   /* A abertura: uma sequência só, que termina com a conversa esperando você. */
   function setupHero() {
     var app = document.querySelector(".hero .app");
@@ -143,7 +117,6 @@
 
   ready(function () {
     setupDownloads();
-    setupLanguageHint();
     setupHero();
   });
 })();
