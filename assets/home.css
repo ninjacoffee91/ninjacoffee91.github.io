@@ -234,6 +234,15 @@ h2 { font-size: clamp(2.25rem, 4.6vw, 3.4rem); }
   font-size: clamp(1.5rem, 2.5vw, 2rem);
   line-height: 1.2;
 }
+/* Segundo parágrafo da citação: o porquê de compartilhar, em letra de texto */
+.belief p + p {
+  font-family: var(--ui);
+  font-weight: 400;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-top: 1rem;
+}
 @media (max-width: 52rem) {
   .about-body { grid-template-columns: minmax(0, 1fr); }
 }
