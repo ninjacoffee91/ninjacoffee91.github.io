@@ -178,6 +178,16 @@ button.coffee-btn { border: 0; font-family: inherit; line-height: inherit; curso
   font-size: 1.4rem; line-height: 1;
 }
 .pix-dialog p.pix-fine { font-size: 0.8rem; margin-top: 1rem; }
+/* Telas largas (notebook): QR Code à esquerda, instruções e campos à direita. Só com a janela aberta, para não
+   sobrepor o display:none do <dialog> fechado. */
+@media (min-width: 44rem) {
+  .pix-dialog { width: min(46rem, calc(100vw - 3rem)); padding: 1.8rem 2rem 1.7rem; text-align: left; }
+  .pix-dialog[open] { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 2rem; align-items: start; }
+  .pix-dialog > img.pix-qr { grid-column: 1; grid-row: 1 / span 7; align-self: center; margin: 0; width: 248px; }
+  .pix-dialog > :not(.pix-qr):not(.pix-close) { grid-column: 2; }
+  .pix-dialog h3 { margin: 0 2.4rem 0 0; }
+  .pix-dialog h3 .flag { margin-left: 0.4rem; }
+}
 
 @media (max-width: 34rem) {
   .coffee-card { grid-template-columns: minmax(0, 1fr); }
