@@ -8,15 +8,15 @@
   - Nunca aponte para a pasta dist/ nem para cópias fora de uma release.
 */
 window.CODEDOCK_DOWNLOADS = {
-  version: "1.15.2",
+  version: "2.0.0",
   windows: {
-    file: "CodeDock-1.15.2-instalador-win64.exe",
-    size: "114 MB",
+    file: "CodeDock-2.0.0-instalador-win64.exe",
+    size: "30 MB",
     url: ""
   },
   linux: {
-    file: "codedock_1.15.2_amd64.deb",
-    size: "124 MB",
+    file: "codedock_2.0.0_amd64.deb",
+    size: "57 MB",
     url: ""
   }
 };

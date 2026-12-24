@@ -10,11 +10,11 @@
 <link rel="alternate" hreflang="pt-BR" href="https://ninjacoffee91.github.io/codedock/privacidade.html">
 <link rel="alternate" hreflang="en" href="https://ninjacoffee91.github.io/codedock/en/privacy.html">
 <link rel="icon" href="favicon.png">
-<script src="../assets/apoio.js?v=20261224a"></script>
-<script src="../assets/common.js?v=20261224a"></script>
-<link rel="stylesheet" href="assets/site.css?v=20261224a">
-<link rel="stylesheet" href="../assets/familia.css?v=20261224a">
-<script src="assets/site.js?v=20261224a"></script>
+<script src="../assets/apoio.js?v=20261224b"></script>
+<script src="../assets/common.js?v=20261224b"></script>
+<link rel="stylesheet" href="assets/site.css?v=20261224b">
+<link rel="stylesheet" href="../assets/familia.css?v=20261224b">
+<script src="assets/site.js?v=20261224b"></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -47,7 +47,7 @@
 <section class="doc">
   <div class="wrap">
     <h1>Política de Privacidade</h1>
-    <p class="date">Última atualização: 23 de dezembro de 2026</p>
+    <p class="date">Última atualização: 24 de dezembro de 2026</p>
 
     <p>O CodeDock é um aplicativo para Windows e Linux que roda no seu computador. Esta política explica quais dados ele usa, onde eles ficam e como você mantém o controle sobre eles.</p>
 
@@ -63,7 +63,7 @@
     </ul>
     <p>O que vai para o seu Drive é decidido por você, projeto por projeto: as conversas daquele projeto e os arquivos e pastas que você marcar. A transferência acontece diretamente entre o seu computador e o Google, sem passar por nenhum servidor do desenvolvedor.</p>
     <p>Com a sincronização ligada, o CodeDock também grava na mesma pasta um pequeno arquivo de presença, com os identificadores das conversas abertas, o agente usado e o nome do computador. Ele serve para avisar quando uma conversa já está aberta em outro computador seu, e pode ser desligado em Preferências, na seção Sincronização.</p>
-    <p>A autorização concedida pelo Google fica guardada só no seu computador. Na versão para Windows, ela é protegida pela criptografia do próprio Windows, vinculada ao seu usuário.</p>
+    <p>A autorização concedida pelo Google fica guardada só no seu computador, cifrada com uma chave local. No Windows, essa chave é protegida pela DPAPI, a proteção de dados do próprio Windows, vinculada ao seu usuário. No Linux, ela fica num arquivo que só o seu usuário pode ler (permissão 0600).</p>
 
     <h2>Acesso entre os seus computadores</h2>
     <p>O CodeDock pode abrir os projetos de outro computador que também tenha o CodeDock. Esse recurso vem desligado. Quando você o liga, a conexão é direta entre os dois computadores, criptografada, e só aceita aparelhos pareados por um código que você mesmo gera. Nada passa por servidores do desenvolvedor.</p>

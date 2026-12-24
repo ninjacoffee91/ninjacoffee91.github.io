@@ -10,11 +10,11 @@
 <link rel="alternate" hreflang="pt-BR" href="https://ninjacoffee91.github.io/codedock/privacidade.html">
 <link rel="alternate" hreflang="en" href="https://ninjacoffee91.github.io/codedock/en/privacy.html">
 <link rel="icon" href="../favicon.png">
-<script src="../../assets/apoio.js?v=20261224a"></script>
-<script src="../../assets/common.js?v=20261224a"></script>
-<link rel="stylesheet" href="../assets/site.css?v=20261224a">
-<link rel="stylesheet" href="../../assets/familia.css?v=20261224a">
-<script src="../assets/site.js?v=20261224a"></script>
+<script src="../../assets/apoio.js?v=20261224b"></script>
+<script src="../../assets/common.js?v=20261224b"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20261224b">
+<link rel="stylesheet" href="../../assets/familia.css?v=20261224b">
+<script src="../assets/site.js?v=20261224b"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -47,7 +47,7 @@
 <section class="doc">
   <div class="wrap">
     <h1>Privacy Policy</h1>
-    <p class="date">Last updated: December 23, 2026</p>
+    <p class="date">Last updated: December 24, 2026</p>
 
     <p>CodeDock is a desktop app for Windows and Linux that runs on your computer. This policy explains what data it uses, where that data is kept and how you stay in control of it.</p>
 
@@ -63,7 +63,7 @@
     </ul>
     <p>You decide what goes to your Drive, project by project: that project's conversations and the files and folders you select. Transfers happen directly between your computer and Google, without passing through any developer server.</p>
     <p>With sync turned on, CodeDock also writes a small presence file to the same folder, containing the IDs of open conversations, the agent in use and the computer's name. It is used to warn you when a conversation is already open on another of your computers, and it can be turned off in Preferences, under Sync.</p>
-    <p>The authorization granted by Google is stored only on your computer. On Windows, it is protected by Windows' own encryption, tied to your user account.</p>
+    <p>The authorization granted by Google is stored only on your computer, encrypted with a local key. On Windows, that key is protected by DPAPI, Windows' own data protection, tied to your user account. On Linux, it is kept in a file that only your user can read (permission 0600).</p>
 
     <h2>Access between your computers</h2>
     <p>CodeDock can open the projects of another computer that also runs CodeDock. This feature is off by default. When you turn it on, the connection goes directly between the two computers, is encrypted and only accepts devices paired with a code you generate yourself. Nothing passes through developer servers.</p>
