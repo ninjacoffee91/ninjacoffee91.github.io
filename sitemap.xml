@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://ninjacoffee91.github.io/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ninjacoffee91.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ninjacoffee91.github.io/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ninjacoffee91.github.io/"/>
+  </url>
+  <url>
+    <loc>https://ninjacoffee91.github.io/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ninjacoffee91.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ninjacoffee91.github.io/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ninjacoffee91.github.io/"/>
+  </url>
+  <url>
+    <loc>https://ninjacoffee91.github.io/codedock/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ninjacoffee91.github.io/codedock/en/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ninjacoffee91.github.io/codedock/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ninjacoffee91.github.io/codedock/en/"/>
+  </url>
+  <url>
+    <loc>https://ninjacoffee91.github.io/codedock/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ninjacoffee91.github.io/codedock/en/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ninjacoffee91.github.io/codedock/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ninjacoffee91.github.io/codedock/en/"/>
+  </url>
+  <url>
+    <loc>https://ninjacoffee91.github.io/codedock/en/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ninjacoffee91.github.io/codedock/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ninjacoffee91.github.io/codedock/privacidade.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ninjacoffee91.github.io/codedock/en/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://ninjacoffee91.github.io/codedock/privacidade.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ninjacoffee91.github.io/codedock/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ninjacoffee91.github.io/codedock/privacidade.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ninjacoffee91.github.io/codedock/en/privacy.html"/>
+  </url>
+</urlset>
