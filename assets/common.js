@@ -3,7 +3,8 @@
   para a página já abrir no tema certo.
   - Tema: escuro por padrão; o botão [data-theme-toggle] alterna para o claro e a escolha fica salva.
   - Idioma: aviso discreto (#lang-hint) quando o navegador está em outra língua. Nunca redireciona.
-  - Apoio: mostra as seções [data-support] quando assets/apoio.js tem um endereço (e o PIX, nas páginas em português).
+  - Apoio: mostra as seções [data-support] quando assets/apoio.js tem o Ko-fi ou o PIX; o botão PIX abre a janela
+    com o QR Code (<dialog class="pix-dialog">).
   Guarda no navegador só a escolha de tema e de idioma (veja a seção "Este site" das políticas de privacidade).
 */
 (function () {
@@ -71,20 +72,44 @@
   function setupSupport() {
     var cfg = window.NC91_APOIO || {};
     var url = /^https:\/\//.test(cfg.url || "") ? cfg.url : "";
-    var pix = isPt ? String(cfg.pix || "").trim() : "";
-    if (!url && !pix) return;
+    var pix = String(cfg.pix || "").trim();
+    var code = String(cfg.pixCodigo || "").trim();
+    var hasPix = !!(pix && code);
+    if (!url && !hasPix) return;
+    var copied = isPt ? "Copiado!" : "Copied!";
+
     each("[data-support]", function (sec) {
       var link = sec.querySelector("[data-support-link]");
       if (link) { if (url) link.href = url; else link.hidden = true; }
-      var line = sec.querySelector("[data-support-pix]");
-      if (line && pix) {
-        line.querySelector("code").textContent = pix;
-        line.hidden = false;
-        var btn = line.querySelector("button");
-        if (btn && navigator.clipboard) btn.addEventListener("click", function () {
-          navigator.clipboard.writeText(pix).then(function () { btn.textContent = "Copiada!"; });
+
+      var btn = sec.querySelector("[data-support-pix]");
+      var dlg = sec.querySelector(".pix-dialog");
+      if (btn && dlg && hasPix) {
+        dlg.querySelector("[data-pix-code]").textContent = code;
+        dlg.querySelector("[data-pix-key]").textContent = pix;
+        btn.hidden = false;
+        btn.addEventListener("click", function () {
+          if (typeof dlg.showModal === "function") dlg.showModal();
+          else dlg.setAttribute("open", "");
         });
-        else if (btn) btn.hidden = true;
+        var close = function () {
+          if (typeof dlg.close === "function") dlg.close();
+          else dlg.removeAttribute("open");
+        };
+        dlg.querySelector("[data-pix-close]").addEventListener("click", close);
+        /* clique no fundo escuro (fora da caixa) fecha */
+        dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); });
+        Array.prototype.forEach.call(dlg.querySelectorAll("[data-pix-copy]"), function (b) {
+          var label = b.textContent;
+          if (!navigator.clipboard) { b.hidden = true; return; }
+          b.addEventListener("click", function () {
+            var text = b.getAttribute("data-pix-copy") === "key" ? pix : code;
+            navigator.clipboard.writeText(text).then(function () {
+              b.textContent = copied;
+              setTimeout(function () { b.textContent = label; }, 2000);
+            });
+          });
+        });
       }
       sec.hidden = false;
     });

@@ -20,6 +20,13 @@
   --nc-coffee-btn: #F5C542;
   --nc-coffee-btn-ink: #2A1A00;
   --nc-coffee-code: rgba(255, 255, 255, 0.08);
+  --nc-pix: #32BCAD;
+  --nc-pix-ink: #062B28;
+  --nc-dialog-bg: #121C29;
+  --nc-dialog-line: #2B3A4E;
+  --nc-dialog-text: #EAF0F6;
+  --nc-dialog-muted: #B4C1CF;
+  --nc-dialog-code: rgba(255, 255, 255, 0.07);
 }
 :root[data-theme="light"] {
   --nc-owner-bg: #E9EDF3;
@@ -35,6 +42,13 @@
   --nc-coffee-btn: #F5C542;
   --nc-coffee-btn-ink: #2A1A00;
   --nc-coffee-code: rgba(0, 0, 0, 0.06);
+  --nc-pix: #32BCAD;
+  --nc-pix-ink: #062B28;
+  --nc-dialog-bg: #FFFFFF;
+  --nc-dialog-line: #D5DCE5;
+  --nc-dialog-text: #17212D;
+  --nc-dialog-muted: #4A5766;
+  --nc-dialog-code: #EEF2F6;
 }
 
 /* ---------- Faixa "Meu portfólio" ---------- */
@@ -114,24 +128,56 @@
 .coffee-btn:hover { filter: brightness(1.06); text-decoration: underline; }
 .coffee-btn svg { width: 1.3rem; height: 1.3rem; }
 .coffee-text p.coffee-fine { font-size: 0.88rem; margin-top: 1rem; }
-.coffee-pix code {
-  background: var(--nc-coffee-code);
-  padding: 0.1rem 0.4rem;
-  border-radius: 5px;
-  word-break: break-all;
-  color: var(--nc-coffee-text);
+.coffee-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.8rem; margin-top: 1.4rem; }
+.coffee-actions .coffee-btn { margin-top: 0; }
+button.coffee-btn { border: 0; font-family: inherit; line-height: inherit; cursor: pointer; }
+/* Botão PIX: verde-água do PIX, com a bandeira do Brasil */
+.coffee-pix-btn { background: var(--nc-pix); color: var(--nc-pix-ink); }
+.coffee-pix-btn .flag { width: 1.6rem; height: auto; border-radius: 2px; }
+
+/* ---------- Janela do PIX ---------- */
+
+.pix-dialog {
+  width: min(24rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  padding: 1.6rem 1.5rem 1.4rem;
+  border: 1px solid var(--nc-dialog-line);
+  border-radius: 16px;
+  background: var(--nc-dialog-bg);
+  color: var(--nc-dialog-text);
+  font-family: var(--ui, system-ui, sans-serif);
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 }
-.coffee-pix button {
-  margin-left: 0.4rem;
-  font: inherit;
-  font-size: 0.85rem;
-  padding: 0.15rem 0.6rem;
-  border-radius: 6px;
-  border: 1px solid var(--nc-coffee-line);
-  background: transparent;
-  color: var(--nc-coffee-text);
-  cursor: pointer;
+.pix-dialog::backdrop { background: rgba(4, 8, 16, 0.7); }
+.pix-dialog h3 {
+  margin: 0 1.8rem; font-family: var(--display, sans-serif); font-size: 1.7rem; line-height: 1.1; text-wrap: balance;
 }
+.pix-dialog h3 .flag { display: inline-block; width: 1.6rem; height: auto; margin-left: 0.35rem; vertical-align: -0.1em; border-radius: 2px; }
+.pix-dialog p { margin: 0.8rem 0 0; color: var(--nc-dialog-muted); font-size: 0.95rem; line-height: 1.5; }
+.pix-qr {
+  display: block; width: 232px; max-width: 100%; height: auto; margin: 1.1rem auto 0;
+  padding: 10px; background: #FFFFFF; border-radius: 12px; image-rendering: pixelated;
+}
+.pix-dialog p.pix-label { margin-top: 1.1rem; color: var(--nc-dialog-text); font-weight: 600; font-size: 0.9rem; }
+.pix-copy { display: flex; gap: 0.5rem; align-items: stretch; margin-top: 0.4rem; text-align: left; }
+.pix-copy code {
+  flex: 1 1 auto; min-width: 0; padding: 0.45rem 0.6rem; border-radius: 8px;
+  background: var(--nc-dialog-code); font-size: 0.78rem; line-height: 1.35;
+  overflow-wrap: anywhere; color: var(--nc-dialog-text);
+}
+.pix-copy button, .pix-close {
+  font: inherit; cursor: pointer; border-radius: 8px;
+  border: 1px solid var(--nc-dialog-line); background: transparent; color: var(--nc-dialog-text);
+}
+.pix-copy button { flex: none; padding: 0 0.8rem; font-size: 0.85rem; font-weight: 600; }
+.pix-copy button:hover, .pix-close:hover { border-color: var(--nc-pix); }
+.pix-close {
+  position: absolute; top: 0.7rem; right: 0.7rem; width: 2.2rem; height: 2.2rem;
+  font-size: 1.4rem; line-height: 1;
+}
+.pix-dialog p.pix-fine { font-size: 0.8rem; margin-top: 1rem; }
 
 @media (max-width: 34rem) {
   .coffee-card { grid-template-columns: minmax(0, 1fr); }

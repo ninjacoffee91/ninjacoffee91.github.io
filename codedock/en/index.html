@@ -18,12 +18,12 @@
 <meta property="og:image" content="https://ninjacoffee91.github.io/codedock/icone.png">
 <link rel="icon" href="../favicon.png">
 <link rel="preload" href="../assets/fonts/BarlowCondensed-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
-<script src="../../assets/apoio.js?v=20261224c"></script>
-<script src="../../assets/common.js?v=20261224c"></script>
-<link rel="stylesheet" href="../assets/site.css?v=20261224c">
-<link rel="stylesheet" href="../../assets/familia.css?v=20261224c">
-<script src="../assets/downloads.js?v=20261224c"></script>
-<script src="../assets/site.js?v=20261224c"></script>
+<script src="../../assets/apoio.js?v=20261224d"></script>
+<script src="../../assets/common.js?v=20261224d"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20261224d">
+<link rel="stylesheet" href="../../assets/familia.css?v=20261224d">
+<script src="../assets/downloads.js?v=20261224d"></script>
+<script src="../assets/site.js?v=20261224d"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -419,11 +419,25 @@
         <h2>Buy me a coffee!</h2>
         <p class="coffee-lead">CodeDock is free, and it's going to stay that way.</p>
         <p>If you use it, like it, or just want to back what I do, you can chip in to keep these projects alive and up to date. Every coffee turns into a few more hours of code. After all, that's how I turn caffeine into ideas.</p>
-        <a class="coffee-btn" data-support-link href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3.5c-.8 1 .8 1.8 0 3M12 3.5c-.8 1 .8 1.8 0 3"/></svg>Buy me a coffee<span class="sr-only"> (opens in a new tab)</span></a>
+        <div class="coffee-actions">
+          <a class="coffee-btn" data-support-link href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3.5c-.8 1 .8 1.8 0 3M12 3.5c-.8 1 .8 1.8 0 3"/></svg>Buy me a coffee<span class="sr-only"> (opens in a new tab)</span></a>
+          <button type="button" class="coffee-btn coffee-pix-btn" data-support-pix hidden aria-haspopup="dialog" aria-label="Buy me a coffee with PIX (opens the QR code)">PIX<svg class="flag" viewBox="0 0 28 20" width="28" height="20" aria-hidden="true" focusable="false"><rect width="28" height="20" rx="2" fill="#009C3B"/><path d="M14 2.6 25.2 10 14 17.4 2.8 10z" fill="#FFDF00"/><circle cx="14" cy="10" r="4.6" fill="#002776"/><path d="M9.6 9.1c2.9-.5 6.1 0 8.7 1.5" stroke="#fff" stroke-width=".9" fill="none"/></svg></button>
+        </div>
         <p class="coffee-fine">Completely optional: nothing changes in the software whether you chip in or not.</p>
       </div>
     </div>
   </div>
+    <dialog class="pix-dialog" id="pix-dialog" aria-labelledby="pix-title">
+      <button type="button" class="pix-close" data-pix-close aria-label="Close">&times;</button>
+      <h3 id="pix-title">Buy me a coffee with PIX <svg class="flag" viewBox="0 0 28 20" width="28" height="20" aria-hidden="true" focusable="false"><rect width="28" height="20" rx="2" fill="#009C3B"/><path d="M14 2.6 25.2 10 14 17.4 2.8 10z" fill="#FFDF00"/><circle cx="14" cy="10" r="4.6" fill="#002776"/><path d="M9.6 9.1c2.9-.5 6.1 0 8.7 1.5" stroke="#fff" stroke-width=".9" fill="none"/></svg></h3>
+      <p>PIX is Brazil's instant payment system. Open your bank app, choose to pay with PIX and point the camera at the code. You choose the amount.</p>
+      <img class="pix-qr" src="../../assets/pix-qr.svg?v=20261224d" width="232" height="232" alt="PIX QR code for the key ninjacoffee91@gmail.com">
+      <p class="pix-label">Or use PIX copy and paste:</p>
+      <div class="pix-copy"><code data-pix-code></code><button type="button" data-pix-copy="code">Copy</button></div>
+      <p class="pix-label">PIX key (email):</p>
+      <div class="pix-copy"><code data-pix-key></code><button type="button" data-pix-copy="key">Copy</button></div>
+      <p class="pix-fine">Before you confirm, your bank app shows the name of the key holder.</p>
+    </dialog>
 </section>
 
 <section class="faq" id="faq">
