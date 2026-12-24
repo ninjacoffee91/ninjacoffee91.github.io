@@ -292,7 +292,22 @@ section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
 /* ---------- Contato e rodapé ---------- */
 
 .contact p { color: var(--muted); max-width: 36em; margin-top: 0.8rem; }
-.contact .links { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.5rem; }
+.credits { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem 1.1rem; margin-top: 1.6rem; }
+.credits-name { font-family: var(--display); font-weight: 700; font-size: 1.45rem; letter-spacing: 0.01em; }
+.credit-links { display: flex; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+.credit-link {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+.credit-link svg { width: 1.3rem; height: 1.3rem; }
+.credit-link:hover { color: var(--text); border-color: var(--accent); background: var(--surface); }
+.credit-link:focus-visible { color: var(--text); }
 
 .foot { border-top: 1px solid var(--line); padding: 2rem 0; color: var(--muted); font-size: 0.95rem; }
 .foot .wrap { display: flex; flex-wrap: wrap; gap: 0.8rem 2rem; }
