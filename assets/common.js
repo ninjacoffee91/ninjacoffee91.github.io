@@ -3,6 +3,7 @@
   para a página já abrir no tema certo.
   - Tema: escuro por padrão; o botão [data-theme-toggle] alterna para o claro e a escolha fica salva.
   - Idioma: aviso discreto (#lang-hint) quando o navegador está em outra língua. Nunca redireciona.
+  - Apoio: mostra as seções [data-support] quando assets/apoio.js tem um endereço (e o PIX, nas páginas em português).
   Guarda no navegador só a escolha de tema e de idioma (veja a seção "Este site" das políticas de privacidade).
 */
 (function () {
@@ -67,6 +68,28 @@
     });
   }
 
+  function setupSupport() {
+    var cfg = window.NC91_APOIO || {};
+    var url = /^https:\/\//.test(cfg.url || "") ? cfg.url : "";
+    var pix = isPt ? String(cfg.pix || "").trim() : "";
+    if (!url && !pix) return;
+    each("[data-support]", function (sec) {
+      var link = sec.querySelector("[data-support-link]");
+      if (link) { if (url) link.href = url; else link.hidden = true; }
+      var line = sec.querySelector("[data-support-pix]");
+      if (line && pix) {
+        line.querySelector("code").textContent = pix;
+        line.hidden = false;
+        var btn = line.querySelector("button");
+        if (btn && navigator.clipboard) btn.addEventListener("click", function () {
+          navigator.clipboard.writeText(pix).then(function () { btn.textContent = "Copiada!"; });
+        });
+        else if (btn) btn.hidden = true;
+      }
+      sec.hidden = false;
+    });
+  }
+
   function ready(fn) {
     if (document.readyState !== "loading") fn();
     else document.addEventListener("DOMContentLoaded", fn);
@@ -75,5 +98,6 @@
   ready(function () {
     setupTheme();
     setupLanguageHint();
+    setupSupport();
   });
 })();

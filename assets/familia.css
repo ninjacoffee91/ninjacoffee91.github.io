@@ -1,0 +1,142 @@
+/*
+  Peças comuns a todos os projetos de ninjacoffee91.github.io.
+  - .owner-bar: faixa fina no topo de cada página de projeto, com o avatar redondo e o link "Meu portfólio" (raiz).
+  - .coffee: seção de apoio ("Me paga um café?"), que só aparece quando assets/apoio.js tem um endereço.
+  Usa as próprias cores (dos dois temas) para ter a mesma cara em qualquer projeto, e herda da página só as
+  fontes (--display e --ui) e o .wrap.
+*/
+
+:root {
+  --nc-owner-bg: #08111E;
+  --nc-owner-text: #C9D3E0;
+  --nc-owner-hover: #FFFFFF;
+  --nc-ring: #4BD6EE;
+
+  --nc-coffee-bg: linear-gradient(135deg, #2A1A12 0%, #3B2418 100%);
+  --nc-coffee-line: #5A3A27;
+  --nc-coffee-text: #F7E9DC;
+  --nc-coffee-muted: #DCC2AB;
+  --nc-coffee-accent: #F9C79B;
+  --nc-coffee-btn: #F5C542;
+  --nc-coffee-btn-ink: #2A1A00;
+  --nc-coffee-code: rgba(255, 255, 255, 0.08);
+}
+:root[data-theme="light"] {
+  --nc-owner-bg: #E9EDF3;
+  --nc-owner-text: #2B3445;
+  --nc-owner-hover: #000000;
+  --nc-ring: #086A80;
+
+  --nc-coffee-bg: linear-gradient(135deg, #FFF6EB 0%, #FBE8D3 100%);
+  --nc-coffee-line: #E8CDAF;
+  --nc-coffee-text: #33200F;
+  --nc-coffee-muted: #6A4A33;
+  --nc-coffee-accent: #A4521C;
+  --nc-coffee-btn: #F5C542;
+  --nc-coffee-btn-ink: #2A1A00;
+  --nc-coffee-code: rgba(0, 0, 0, 0.06);
+}
+
+/* ---------- Faixa "Meu portfólio" ---------- */
+
+.owner-bar {
+  background: var(--nc-owner-bg);
+  font-family: var(--ui, system-ui, sans-serif);
+  font-size: 0.88rem;
+}
+.owner-bar .wrap {
+  display: flex;
+  align-items: center;
+  min-height: 2.4rem;
+}
+.owner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--nc-owner-text);
+  text-decoration: none;
+  padding: 0.25rem 0;
+}
+.owner img {
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--nc-ring);
+  object-fit: cover;
+}
+
+.owner:hover { color: var(--nc-owner-hover); }
+.owner:hover span { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* ---------- Seção "Me paga um café?" ---------- */
+
+.coffee { padding: clamp(3rem, 7vw, 5.5rem) 0; }
+.coffee-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1.2rem, 4vw, 3rem);
+  align-items: center;
+  background: var(--nc-coffee-bg);
+  border: 1px solid var(--nc-coffee-line);
+  border-radius: 18px;
+  padding: clamp(1.6rem, 4.5vw, 3rem);
+  color: var(--nc-coffee-text);
+}
+.coffee-cup { width: clamp(5rem, 12vw, 8.5rem); color: var(--nc-coffee-accent); }
+.coffee-cup svg { display: block; width: 100%; height: auto; overflow: visible; }
+.coffee-cup .steam { animation: nc-steam 3.2s ease-in-out infinite; transform-origin: center bottom; }
+.coffee-cup .steam:nth-of-type(2) { animation-delay: 0.6s; }
+.coffee-cup .steam:nth-of-type(3) { animation-delay: 1.2s; }
+@keyframes nc-steam {
+  0%, 100% { opacity: 0.35; transform: translateY(2px); }
+  50% { opacity: 1; transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coffee-cup .steam { animation: none; opacity: 0.8; }
+}
+.coffee h2 { color: var(--nc-coffee-text); }
+.coffee-text p { margin: 0.9rem 0 0; color: var(--nc-coffee-muted); max-width: 40em; line-height: 1.6; }
+.coffee-text p.coffee-lead { color: var(--nc-coffee-text); font-size: 1.12rem; }
+.coffee-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1.4rem;
+  padding: 0.8rem 1.4rem;
+  border-radius: 10px;
+  background: var(--nc-coffee-btn);
+  color: var(--nc-coffee-btn-ink);
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+.coffee-btn:hover { filter: brightness(1.06); text-decoration: underline; }
+.coffee-btn svg { width: 1.3rem; height: 1.3rem; }
+.coffee-text p.coffee-fine { font-size: 0.88rem; margin-top: 1rem; }
+.coffee-pix code {
+  background: var(--nc-coffee-code);
+  padding: 0.1rem 0.4rem;
+  border-radius: 5px;
+  word-break: break-all;
+  color: var(--nc-coffee-text);
+}
+.coffee-pix button {
+  margin-left: 0.4rem;
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--nc-coffee-line);
+  background: transparent;
+  color: var(--nc-coffee-text);
+  cursor: pointer;
+}
+
+@media (max-width: 34rem) {
+  .coffee-card { grid-template-columns: minmax(0, 1fr); }
+  .coffee-cup { width: 4.5rem; }
+}
+
+.owner-bar[hidden], .coffee[hidden], .coffee [hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
