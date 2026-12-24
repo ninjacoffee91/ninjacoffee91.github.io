@@ -18,12 +18,12 @@
 <meta property="og:image" content="https://ninjacoffee91.github.io/codedock/icone.png">
 <link rel="icon" href="favicon.png">
 <link rel="preload" href="assets/fonts/BarlowCondensed-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
-<script src="../assets/apoio.js?v=20261224b"></script>
-<script src="../assets/common.js?v=20261224b"></script>
-<link rel="stylesheet" href="assets/site.css?v=20261224b">
-<link rel="stylesheet" href="../assets/familia.css?v=20261224b">
-<script src="assets/downloads.js?v=20261224b"></script>
-<script src="assets/site.js?v=20261224b"></script>
+<script src="../assets/apoio.js?v=20261224c"></script>
+<script src="../assets/common.js?v=20261224c"></script>
+<link rel="stylesheet" href="assets/site.css?v=20261224c">
+<link rel="stylesheet" href="../assets/familia.css?v=20261224c">
+<script src="assets/downloads.js?v=20261224c"></script>
+<script src="assets/site.js?v=20261224c"></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -70,8 +70,9 @@
     <div class="actions">
       <a class="btn btn-main" href="#download" data-dl="windows" data-dl-soft>Baixar para Windows<small data-dl-meta>Instalador .exe</small></a>
       <a class="btn btn-alt" href="#download" data-dl="linux" data-dl-soft>Baixar para Linux<small data-dl-meta>Pacote .deb</small></a>
+      <a class="btn btn-alt" href="#download" data-dl="mac" data-dl-soft>Versão para Mac<small data-dl-meta>Em breve</small></a>
     </div>
-    <p class="fine">Gratuito. Versão <span data-version>2.0.0</span>. Precisa do Claude Code instalado.</p>
+    <p class="fine">Gratuito. Versão <span data-version>2.0.1-rc3</span>. Precisa do Claude Code instalado.</p>
 
     <div class="stage">
       <div class="app" role="img" aria-label="A janela do CodeDock: projetos à esquerda, conversas em abas no centro. Na aba aberta, o Claude corrigiu um arquivo e pede permissão para rodar os testes; a aba mostra o selo esperando você.">
@@ -377,14 +378,14 @@
   <div class="wrap">
     <div class="section-head">
       <h2>Baixe o CodeDock</h2>
-      <p>Versão <span data-version>2.0.0</span>, gratuita. Você precisa do Claude Code instalado e funcionando; o Antigravity é opcional.</p>
+      <p>Versão <span data-version>2.0.1-rc3</span>, gratuita, a primeira publicada (uma versão candidata da 2.0.1). Você precisa do Claude Code instalado e funcionando; o Antigravity é opcional. <a href="https://github.com/ninjacoffee91/codedock/releases/tag/v2.0.1-rc3">O que há de novo</a>.</p>
     </div>
     <div class="berths">
       <div class="berth first" id="berth-windows">
         <h3>Windows</h3>
         <dl>
           <dt>Sistema</dt><dd>Windows 10 ou 11, 64 bits</dd>
-          <dt>Arquivo</dt><dd><span data-dl-file="windows">CodeDock-2.0.0-instalador-win64.exe</span></dd>
+          <dt>Arquivo</dt><dd><span data-dl-file="windows">CodeDock-2.0.1-rc3-instalador-win64.exe</span></dd>
           <dt>Tamanho</dt><dd><span data-dl-size="windows">30 MB</span></dd>
         </dl>
         <p class="note">Instala só para você, sem administrador, ou para todos os usuários. Para atualizar, rode o instalador da versão nova.</p>
@@ -394,11 +395,16 @@
         <h3>Linux</h3>
         <dl>
           <dt>Sistema</dt><dd>Ubuntu 24.04 ou mais novo e derivados (Zorin OS 18, Linux Mint 22), 64 bits</dd>
-          <dt>Arquivo</dt><dd><span data-dl-file="linux">codedock_2.0.0_amd64.deb</span></dd>
+          <dt>Arquivo</dt><dd><span data-dl-file="linux">codedock_2.0.1-rc3_amd64.deb</span></dd>
           <dt>Tamanho</dt><dd><span data-dl-size="linux">57 MB</span></dd>
         </dl>
         <p class="note">Versão em fase de testes. Instale com dois cliques ou com <code>sudo apt install ./codedock_*.deb</code>.</p>
         <a class="btn btn-alt" href="#download" data-dl="linux">Baixar o pacote .deb<small data-dl-meta>Pacote .deb</small></a>
+      </div>
+      <div class="berth soon" id="berth-mac">
+        <h3>macOS</h3>
+        <p class="note">A versão para Mac está nos planos. Ela aparece aqui quando estiver pronta.</p>
+        <a class="btn btn-alt" href="#download" data-dl="mac">Versão para Mac<small data-dl-meta>Em breve</small></a>
       </div>
     </div>
     <p class="fine">O instalador do Windows ainda não tem assinatura digital, por isso o Windows pode mostrar o aviso "O Windows protegeu o computador". Para continuar, clique em "Mais informações" e depois em "Executar assim mesmo".</p>
@@ -444,6 +450,10 @@
       <details>
         <summary>Funciona no Linux?</summary>
         <p>Sim, pelo pacote .deb, feito para o Ubuntu 24.04 ou mais novo e derivados, como Zorin OS 18 e Linux Mint 22. Ubuntu 22.04 e Mint 21 não são compatíveis. A versão para Linux ainda está em fase de testes.</p>
+      </details>
+      <details>
+        <summary>Funciona no Mac?</summary>
+        <p>Ainda não. A versão para macOS está nos planos e vai aparecer na seção de download quando estiver pronta.</p>
       </details>
       <details>
         <summary>Onde ficam os meus dados?</summary>

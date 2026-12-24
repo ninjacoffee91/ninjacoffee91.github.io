@@ -578,6 +578,11 @@ section { padding: clamp(4rem, 9vw, 7rem) 0; }
 .berth .btn-alt:hover { border-color: var(--marker); color: var(--marker); }
 .berth .note { font-size: 0.92rem; color: var(--ink-muted); }
 .download .fine { color: var(--ink-muted); margin-top: 1.6rem; max-width: 46rem; }
+/* Plataforma que ainda não saiu (macOS): faixa larga e discreta abaixo das outras */
+.berth.soon { border-bottom: 1px solid var(--rule); border-radius: 14px; grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.5rem; opacity: 0.85; }
+.berth.soon h3 { font-size: 1.6rem; }
+.berth.soon .note { flex: 1 1 18rem; margin: 0; }
+.berth.soon .btn { margin-top: 0; align-self: center; }
 @media (max-width: 52rem) { .berths { grid-template-columns: 1fr; } }
 
 /* Perguntas */
