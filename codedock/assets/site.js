@@ -23,7 +23,8 @@
     if (!D) return;
 
     Array.prototype.forEach.call(document.querySelectorAll("[data-version]"), function (el) {
-      el.textContent = D.version;
+      var d = D[el.getAttribute("data-version")];
+      el.textContent = (d && d.version) || D.version;
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-dl-file]"), function (el) {
       var d = D[el.getAttribute("data-dl-file")];
