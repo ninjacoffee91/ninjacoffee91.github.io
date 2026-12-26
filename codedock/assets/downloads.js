@@ -8,12 +8,12 @@
   - Nunca aponte para a pasta dist/ nem para cópias fora de uma release.
 */
 window.CODEDOCK_DOWNLOADS = {
-  version: "2.2.1",
+  version: "2.2.2",
   windows: {
-    version: "2.2.1",
-    file: "CodeDock-2.2.1-instalador-win64.exe",
+    version: "2.2.2",
+    file: "CodeDock-2.2.2-instalador-win64.exe",
     size: "31 MB",
-    url: "https://github.com/ninjacoffee91/codedock/releases/download/v2.2.1/CodeDock-2.2.1-instalador-win64.exe"
+    url: "https://github.com/ninjacoffee91/codedock/releases/download/v2.2.2/CodeDock-2.2.2-instalador-win64.exe"
   },
   linux: {
     /* Continua na 2.1.0: ainda não há .deb da 2.2. */
