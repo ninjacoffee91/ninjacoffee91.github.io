@@ -25,12 +25,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.png">
 <link rel="preload" href="../assets/fonts/BarlowCondensed-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
-<script src="../../assets/apoio.js?v=20261227a"></script>
-<script src="../../assets/common.js?v=20261227a"></script>
-<link rel="stylesheet" href="../assets/site.css?v=20261227a">
-<link rel="stylesheet" href="../../assets/familia.css?v=20261227a">
-<script src="../assets/downloads.js?v=20261227a"></script>
-<script src="../assets/site.js?v=20261227a"></script>
+<script src="../../assets/apoio.js?v=20261227b"></script>
+<script src="../../assets/common.js?v=20261227b"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20261227b">
+<link rel="stylesheet" href="../../assets/familia.css?v=20261227b">
+<script src="../assets/downloads.js?v=20261227b"></script>
+<script src="../assets/site.js?v=20261227b"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -421,6 +421,17 @@
         <p class="note">Still in testing. Install with a double click or with <code>sudo apt install ./codedock_*.deb</code>.</p>
         <a class="btn btn-alt" href="#download" data-dl="linux">Download the .deb package<small data-dl-meta>.deb package</small></a>
       </div>
+      <div class="berth wide" id="berth-android">
+        <h3>Android (preview)</h3>
+        <dl>
+          <dt>System</dt><dd>Android 8.0 or newer, 64-bit ARM</dd>
+          <dt>File</dt><dd><span data-dl-file="android">CodeDock-Android-0.1.3-arm64.apk</span></dd>
+          <dt>Size</dt><dd><span data-dl-size="android">10 MB</span></dd>
+        </dl>
+        <p class="note">A remote control for the chats on your computer, which needs CodeDock 2.2.2 or newer, turned on and with remote access enabled. The phone and the computer must reach each other, on the same network or through a VPN such as Tailscale. No terminal yet, and no notifications while the app is closed. <a href="https://github.com/ninjacoffee91/codedock/releases/tag/android-v0.1.3">How to install and pair</a>.</p>
+        <p class="note">The app is not on Google Play: Android asks you to allow the install and may warn about an unknown app. Tested on one phone and on an Android 16 emulator.</p>
+        <a class="btn btn-alt" href="#download" data-dl="android">Download the APK<small data-dl-meta>.apk file</small></a>
+      </div>
       <div class="berth soon" id="berth-mac">
         <h3>macOS</h3>
         <p class="note">A Mac version is planned. It will show up here when it is ready.</p>
@@ -451,7 +462,7 @@
       <button type="button" class="pix-close" data-pix-close aria-label="Close">&times;</button>
       <h3 id="pix-title">Buy me a coffee with PIX <svg class="flag" viewBox="0 0 28 20" width="28" height="20" aria-hidden="true" focusable="false"><rect width="28" height="20" rx="2" fill="#009C3B"/><path d="M14 2.6 25.2 10 14 17.4 2.8 10z" fill="#FFDF00"/><circle cx="14" cy="10" r="4.6" fill="#002776"/><path d="M9.6 9.1c2.9-.5 6.1 0 8.7 1.5" stroke="#fff" stroke-width=".9" fill="none"/></svg></h3>
       <p>PIX is Brazil's instant payment system. Open your bank app, choose to pay with PIX and point the camera at the code. You choose the amount.</p>
-      <img class="pix-qr" src="../../assets/pix-qr.svg?v=20261227a" width="232" height="232" alt="PIX QR code for the key ninjacoffee91@gmail.com">
+      <img class="pix-qr" src="../../assets/pix-qr.svg?v=20261227b" width="232" height="232" alt="PIX QR code for the key ninjacoffee91@gmail.com">
       <p class="pix-label">Or use PIX copy and paste:</p>
       <div class="pix-copy"><code data-pix-code></code><button type="button" data-pix-copy="code">Copy</button></div>
       <p class="pix-label">PIX key (email):</p>
@@ -487,6 +498,10 @@
       <details>
         <summary>Does it work on Linux?</summary>
         <p>Yes, through the .deb package built for Ubuntu 24.04 or newer and derivatives such as Zorin OS 18 and Linux Mint 22. Ubuntu 22.04 and Mint 21 are not supported. The Linux version is still in testing.</p>
+      </details>
+      <details>
+        <summary>Does it work on a phone?</summary>
+        <p>There is an Android preview that controls the chats of CodeDock on your computer. Claude Code does not run on the phone: the computer must be on. There is no iPhone version.</p>
       </details>
       <details>
         <summary>Does it work on a Mac?</summary>

@@ -25,12 +25,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
 <link rel="preload" href="assets/fonts/BarlowCondensed-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
-<script src="../assets/apoio.js?v=20261227a"></script>
-<script src="../assets/common.js?v=20261227a"></script>
-<link rel="stylesheet" href="assets/site.css?v=20261227a">
-<link rel="stylesheet" href="../assets/familia.css?v=20261227a">
-<script src="assets/downloads.js?v=20261227a"></script>
-<script src="assets/site.js?v=20261227a"></script>
+<script src="../assets/apoio.js?v=20261227b"></script>
+<script src="../assets/common.js?v=20261227b"></script>
+<link rel="stylesheet" href="assets/site.css?v=20261227b">
+<link rel="stylesheet" href="../assets/familia.css?v=20261227b">
+<script src="assets/downloads.js?v=20261227b"></script>
+<script src="assets/site.js?v=20261227b"></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -421,6 +421,17 @@
         <p class="note">Versão em fase de testes. Instale com dois cliques ou com <code>sudo apt install ./codedock_*.deb</code>.</p>
         <a class="btn btn-alt" href="#download" data-dl="linux">Baixar o pacote .deb<small data-dl-meta>Pacote .deb</small></a>
       </div>
+      <div class="berth wide" id="berth-android">
+        <h3>Android (prévia)</h3>
+        <dl>
+          <dt>Sistema</dt><dd>Android 8.0 ou mais novo, ARM de 64 bits</dd>
+          <dt>Arquivo</dt><dd><span data-dl-file="android">CodeDock-Android-0.1.3-arm64.apk</span></dd>
+          <dt>Tamanho</dt><dd><span data-dl-size="android">10 MB</span></dd>
+        </dl>
+        <p class="note">Controle remoto das conversas do seu computador, que precisa do CodeDock 2.2.2 ou mais novo, ligado e com o acesso remoto ativo. O celular e o computador precisam se enxergar, na mesma rede ou por uma VPN como o Tailscale. Ainda sem terminal e sem avisos com o app fechado. <a href="https://github.com/ninjacoffee91/codedock/releases/tag/android-v0.1.3">Como instalar e parear</a>.</p>
+        <p class="note">O app não está na Google Play: o Android pede para permitir a instalação e pode avisar que não conhece o app. Testado num celular e num emulador com Android 16.</p>
+        <a class="btn btn-alt" href="#download" data-dl="android">Baixar o APK<small data-dl-meta>Arquivo .apk</small></a>
+      </div>
       <div class="berth soon" id="berth-mac">
         <h3>macOS</h3>
         <p class="note">A versão para Mac está nos planos. Ela aparece aqui quando estiver pronta.</p>
@@ -451,7 +462,7 @@
       <button type="button" class="pix-close" data-pix-close aria-label="Fechar">&times;</button>
       <h3 id="pix-title">Me paga um café via PIX <svg class="flag" viewBox="0 0 28 20" width="28" height="20" aria-hidden="true" focusable="false"><rect width="28" height="20" rx="2" fill="#009C3B"/><path d="M14 2.6 25.2 10 14 17.4 2.8 10z" fill="#FFDF00"/><circle cx="14" cy="10" r="4.6" fill="#002776"/><path d="M9.6 9.1c2.9-.5 6.1 0 8.7 1.5" stroke="#fff" stroke-width=".9" fill="none"/></svg></h3>
       <p>Abra o app do seu banco, escolha pagar com PIX e aponte a câmera para o código. Você escolhe o valor.</p>
-      <img class="pix-qr" src="../assets/pix-qr.svg?v=20261227a" width="232" height="232" alt="QR Code do PIX para a chave ninjacoffee91@gmail.com">
+      <img class="pix-qr" src="../assets/pix-qr.svg?v=20261227b" width="232" height="232" alt="QR Code do PIX para a chave ninjacoffee91@gmail.com">
       <p class="pix-label">Ou use o PIX copia e cola:</p>
       <div class="pix-copy"><code data-pix-code></code><button type="button" data-pix-copy="code">Copiar</button></div>
       <p class="pix-label">Chave PIX (e-mail):</p>
@@ -483,6 +494,10 @@
       <details>
         <summary>Funciona no Linux?</summary>
         <p>Sim, pelo pacote .deb, feito para o Ubuntu 24.04 ou mais novo e derivados, como Zorin OS 18 e Linux Mint 22. Ubuntu 22.04 e Mint 21 não são compatíveis. A versão para Linux ainda está em fase de testes.</p>
+      </details>
+      <details>
+        <summary>Funciona no celular?</summary>
+        <p>Há uma prévia para Android, que controla as conversas do CodeDock do seu computador. O Claude Code não roda no celular: o computador precisa estar ligado. Não há versão para iPhone.</p>
       </details>
       <details>
         <summary>Funciona no Mac?</summary>

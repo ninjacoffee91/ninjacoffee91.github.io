@@ -21,6 +21,12 @@ window.CODEDOCK_DOWNLOADS = {
     size: "57 MB",
     url: "https://github.com/ninjacoffee91/codedock/releases/download/v2.2.3/codedock_2.2.3_amd64.deb"
   },
+  android: {
+    version: "0.1.3",
+    file: "CodeDock-Android-0.1.3-arm64.apk",
+    size: "10 MB",
+    url: "https://github.com/ninjacoffee91/codedock/releases/download/android-v0.1.3/CodeDock-Android-0.1.3-arm64.apk"
+  },
   mac: {
     file: "",
     size: "",
