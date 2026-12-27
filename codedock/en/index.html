@@ -25,12 +25,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.png">
 <link rel="preload" href="../assets/fonts/BarlowCondensed-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
-<script src="../../assets/apoio.js?v=20261226c"></script>
-<script src="../../assets/common.js?v=20261226c"></script>
-<link rel="stylesheet" href="../assets/site.css?v=20261226c">
-<link rel="stylesheet" href="../../assets/familia.css?v=20261226c">
-<script src="../assets/downloads.js?v=20261226c"></script>
-<script src="../assets/site.js?v=20261226c"></script>
+<script src="../../assets/apoio.js?v=20261227a"></script>
+<script src="../../assets/common.js?v=20261227a"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20261227a">
+<link rel="stylesheet" href="../../assets/familia.css?v=20261227a">
+<script src="../assets/downloads.js?v=20261227a"></script>
+<script src="../assets/site.js?v=20261227a"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -79,7 +79,7 @@
       <a class="btn btn-alt" href="#download" data-dl="linux" data-dl-soft>Download for Linux<small data-dl-meta>.deb package</small></a>
       <a class="btn btn-alt" href="#download" data-dl="mac" data-dl-soft>Mac version<small data-dl-meta>Coming soon</small></a>
     </div>
-    <p class="fine">Free. Version <span data-version>2.2.2</span> for Windows. Requires Claude Code.</p>
+    <p class="fine">Free. Version <span data-version>2.2.3</span>. Requires Claude Code.</p>
 
     <div class="stage">
       <div class="app" role="img" aria-label="The CodeDock window: projects on the left, conversations in tabs. In the open tab, Claude has fixed a file and asks permission to run the tests; the tab shows the waiting for you badge.">
@@ -350,10 +350,22 @@
             <td data-label="Claude app"><span class="no">One account only</span></td>
             <td data-label="Terminal"><span class="part">One account at a time, with <code>/usage</code></span></td>
           </tr>
+          <tr>
+            <th scope="row">Control your projects from another computer</th>
+            <td class="us" data-label="CodeDock"><b class="yes">Yes: every project and account of the other computer, paired with no server of ours in between, over your network or a VPN</b></td>
+            <td data-label="Claude app"><span class="part">Remote Control, per session or shared folder, one account, through Anthropic's servers</span></td>
+            <td data-label="Terminal"><span class="part">Remote Control, as in the app</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Another computer's terminal in a tab</th>
+            <td class="us" data-label="CodeDock"><b class="yes">Yes, between computers</b></td>
+            <td data-label="Claude app"><span class="no">No, only the conversation</span></td>
+            <td data-label="Terminal"><span class="no">No, only the conversation</span></td>
+          </tr>
         </tbody>
       </table>
     </div>
-    <p class="vs-note">Comparison as of December 2026, based on the Claude Code documentation and on requests still open on Anthropic's GitHub: <a href="https://github.com/anthropics/claude-code/issues/18435">multiple accounts in the app</a>, <a href="https://github.com/anthropics/claude-code/issues/31992">continuing on another computer</a> and <a href="https://github.com/anthropics/claude-code/issues/59248">conversations deleted by cleanup</a>. The Claude app also does things CodeDock doesn't, such as cloud sessions, SSH connections and worktrees. If something here goes out of date, <a href="mailto:ninjacoffee91@gmail.com">let me know</a>.</p>
+    <p class="vs-note">Comparison as of December 2026, based on the Claude Code documentation and on requests still open on Anthropic's GitHub: <a href="https://github.com/anthropics/claude-code/issues/18435">multiple accounts in the app</a>, <a href="https://github.com/anthropics/claude-code/issues/31992">continuing on another computer</a> and <a href="https://github.com/anthropics/claude-code/issues/59248">conversations deleted by cleanup</a>. Remote access checked against the <a href="https://code.claude.com/docs/en/remote-control">Remote Control documentation</a>. The Claude app also does things CodeDock doesn't, such as cloud sessions, SSH connections and worktrees. Remote Control works away from home without a VPN and notifies your phone; with CodeDock, your devices need to reach each other, on the same network or through a VPN such as Tailscale. If something here goes out of date, <a href="mailto:ninjacoffee91@gmail.com">let me know</a>.</p>
   </div>
 </section>
 
@@ -385,27 +397,27 @@
   <div class="wrap">
     <div class="section-head">
       <h2>Download CodeDock</h2>
-      <p>Version <span data-version>2.2.2</span> for Windows, free. You need Claude Code installed and working; Antigravity is optional. <a href="https://github.com/ninjacoffee91/codedock/releases/tag/v2.2.2">What's new</a>.</p>
+      <p>Version <span data-version>2.2.3</span>, free. You need Claude Code installed and working; Antigravity is optional. <a href="https://github.com/ninjacoffee91/codedock/releases/tag/v2.2.3">What's new</a>.</p>
     </div>
     <div class="berths">
       <div class="berth first" id="berth-windows">
         <h3>Windows</h3>
         <dl>
           <dt>System</dt><dd>Windows 10 or 11, 64-bit</dd>
-          <dt>File</dt><dd><span data-dl-file="windows">CodeDock-2.2.2-instalador-win64.exe</span></dd>
+          <dt>File</dt><dd><span data-dl-file="windows">CodeDock-2.2.3-instalador-win64.exe</span></dd>
           <dt>Size</dt><dd><span data-dl-size="windows">31 MB</span></dd>
         </dl>
-        <p class="note">Installs just for you, without admin rights, or for all users. To update, run the new version's installer. If you sync with Google Drive, update to 2.2.2: the Google credential in earlier versions was replaced.</p>
+        <p class="note">Installs just for you, without admin rights, or for all users. To update, run the new version's installer. If you sync with Google Drive, update to 2.2.3: the Google credential in earlier versions was replaced.</p>
         <a class="btn btn-main" href="#download" data-dl="windows">Download the installer<small data-dl-meta>.exe installer</small></a>
       </div>
       <div class="berth" id="berth-linux">
         <h3>Linux</h3>
         <dl>
           <dt>System</dt><dd>Ubuntu 24.04 or newer and derivatives (Zorin OS 18, Linux Mint 22), 64-bit</dd>
-          <dt>File</dt><dd><span data-dl-file="linux">codedock_2.1.0_amd64.deb</span></dd>
+          <dt>File</dt><dd><span data-dl-file="linux">codedock_2.2.3_amd64.deb</span></dd>
           <dt>Size</dt><dd><span data-dl-size="linux">57 MB</span></dd>
         </dl>
-        <p class="note"><strong>Version <span data-version="linux">2.1.0</span>. Google Drive sync should not work in this package until a new one is out.</strong> Everything else keeps working, and nothing is deleted.</p>
+        <p class="note">Tested on a test install of Ubuntu 26.04. Google Drive sync on Linux has not been tested with the real Google service yet. If you sync through Drive with 2.1.0, update: its Google credential was replaced.</p>
         <p class="note">Still in testing. Install with a double click or with <code>sudo apt install ./codedock_*.deb</code>.</p>
         <a class="btn btn-alt" href="#download" data-dl="linux">Download the .deb package<small data-dl-meta>.deb package</small></a>
       </div>
@@ -439,7 +451,7 @@
       <button type="button" class="pix-close" data-pix-close aria-label="Close">&times;</button>
       <h3 id="pix-title">Buy me a coffee with PIX <svg class="flag" viewBox="0 0 28 20" width="28" height="20" aria-hidden="true" focusable="false"><rect width="28" height="20" rx="2" fill="#009C3B"/><path d="M14 2.6 25.2 10 14 17.4 2.8 10z" fill="#FFDF00"/><circle cx="14" cy="10" r="4.6" fill="#002776"/><path d="M9.6 9.1c2.9-.5 6.1 0 8.7 1.5" stroke="#fff" stroke-width=".9" fill="none"/></svg></h3>
       <p>PIX is Brazil's instant payment system. Open your bank app, choose to pay with PIX and point the camera at the code. You choose the amount.</p>
-      <img class="pix-qr" src="../../assets/pix-qr.svg?v=20261226c" width="232" height="232" alt="PIX QR code for the key ninjacoffee91@gmail.com">
+      <img class="pix-qr" src="../../assets/pix-qr.svg?v=20261227a" width="232" height="232" alt="PIX QR code for the key ninjacoffee91@gmail.com">
       <p class="pix-label">Or use PIX copy and paste:</p>
       <div class="pix-copy"><code data-pix-code></code><button type="button" data-pix-copy="code">Copy</button></div>
       <p class="pix-label">PIX key (email):</p>
@@ -474,7 +486,7 @@
       </details>
       <details>
         <summary>Does it work on Linux?</summary>
-        <p>Yes, through the .deb package built for Ubuntu 24.04 or newer and derivatives such as Zorin OS 18 and Linux Mint 22. Ubuntu 22.04 and Mint 21 are not supported. The Linux version is still in testing and is still on 2.1.0, where Google Drive sync should not work until a new package is out.</p>
+        <p>Yes, through the .deb package built for Ubuntu 24.04 or newer and derivatives such as Zorin OS 18 and Linux Mint 22. Ubuntu 22.04 and Mint 21 are not supported. The Linux version is still in testing.</p>
       </details>
       <details>
         <summary>Does it work on a Mac?</summary>
