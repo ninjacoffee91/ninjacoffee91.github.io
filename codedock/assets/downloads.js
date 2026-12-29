@@ -22,10 +22,10 @@ window.CODEDOCK_DOWNLOADS = {
     url: "https://github.com/ninjacoffee91/codedock/releases/download/v2.4.0/codedock_2.4.0_amd64.deb"
   },
   android: {
-    version: "0.1.3",
-    file: "CodeDock-Android-0.1.3-arm64.apk",
+    version: "0.2.0",
+    file: "CodeDock-Android-0.2.0-arm64.apk",
     size: "10 MB",
-    url: "https://github.com/ninjacoffee91/codedock/releases/download/android-v0.1.3/CodeDock-Android-0.1.3-arm64.apk"
+    url: "https://github.com/ninjacoffee91/codedock/releases/download/android-v0.2.0/CodeDock-Android-0.2.0-arm64.apk"
   },
   mac: {
     file: "",
