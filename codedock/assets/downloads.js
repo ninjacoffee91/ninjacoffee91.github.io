@@ -8,18 +8,18 @@
   - Nunca aponte para a pasta dist/ nem para cópias fora de uma release.
 */
 window.CODEDOCK_DOWNLOADS = {
-  version: "2.3.1",
+  version: "2.4.0",
   windows: {
-    version: "2.3.1",
-    file: "CodeDock-2.3.1-instalador-win64.exe",
-    size: "31 MB",
-    url: "https://github.com/ninjacoffee91/codedock/releases/download/v2.3.1/CodeDock-2.3.1-instalador-win64.exe"
+    version: "2.4.0",
+    file: "CodeDock-2.4.0-instalador-win64.exe",
+    size: "4 MB",
+    url: "https://github.com/ninjacoffee91/codedock/releases/download/v2.4.0/CodeDock-2.4.0-instalador-win64.exe"
   },
   linux: {
-    version: "2.3.1",
-    file: "codedock_2.3.1_amd64.deb",
-    size: "57 MB",
-    url: "https://github.com/ninjacoffee91/codedock/releases/download/v2.3.1/codedock_2.3.1_amd64.deb"
+    version: "2.4.0",
+    file: "codedock_2.4.0_amd64.deb",
+    size: "6 MB",
+    url: "https://github.com/ninjacoffee91/codedock/releases/download/v2.4.0/codedock_2.4.0_amd64.deb"
   },
   android: {
     version: "0.1.3",
