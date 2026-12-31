@@ -8,24 +8,24 @@
   - Nunca aponte para a pasta dist/ nem para cópias fora de uma release.
 */
 window.CODEDOCK_DOWNLOADS = {
-  version: "2.5.0",
+  version: "2.6.0",
   windows: {
-    version: "2.5.0",
-    file: "CodeDock-2.5.0-instalador-win64.exe",
-    size: "4 MB",
-    url: "https://github.com/ninjacoffee91/codedock/releases/download/v2.5.0/CodeDock-2.5.0-instalador-win64.exe"
+    version: "2.6.0",
+    file: "CodeDock-2.6.0-instalador-win64.exe",
+    size: "4,2 MB",
+    url: "https://github.com/ninjacoffee91/codedock/releases/download/v2.6.0/CodeDock-2.6.0-instalador-win64.exe"
   },
   linux: {
-    version: "2.5.0",
-    file: "codedock_2.5.0_amd64.deb",
-    size: "6 MB",
-    url: "https://github.com/ninjacoffee91/codedock/releases/download/v2.5.0/codedock_2.5.0_amd64.deb"
+    version: "2.6.0",
+    file: "codedock_2.6.0_amd64.deb",
+    size: "5,8 MB",
+    url: "https://github.com/ninjacoffee91/codedock/releases/download/v2.6.0/codedock_2.6.0_amd64.deb"
   },
   android: {
-    version: "0.2.0",
-    file: "CodeDock-Android-0.2.0-arm64.apk",
-    size: "10 MB",
-    url: "https://github.com/ninjacoffee91/codedock/releases/download/android-v0.2.0/CodeDock-Android-0.2.0-arm64.apk"
+    version: "0.3.0",
+    file: "CodeDock-Android-0.3.0-arm64.apk",
+    size: "10,1 MB",
+    url: "https://github.com/ninjacoffee91/codedock/releases/download/android-v0.3.0/CodeDock-Android-0.3.0-arm64.apk"
   },
   mac: {
     file: "",
