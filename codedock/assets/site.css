@@ -239,6 +239,9 @@ p { margin: 0; }
   border: 2px solid transparent;
 }
 .btn small { font-weight: 400; font-size: 0.82rem; opacity: 0.82; }
+.btn-os { flex-direction: row; align-items: center; gap: 0.75rem; }
+.btn-os .os { flex: none; width: 1.4rem; height: 1.4rem; }
+.btn-text { display: flex; flex-direction: column; gap: 0.05rem; }
 .btn-main { background: var(--signal); color: var(--signal-ink); }
 .btn-main:hover { background: #FFD35C; text-decoration: none; }
 .btn-alt { border-color: rgba(220, 230, 240, 0.45); color: #fff; }

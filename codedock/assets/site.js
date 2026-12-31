@@ -53,6 +53,17 @@
       }
     });
 
+    /* No Android, o APK vira o botão principal da abertura. */
+    if (/Android/.test(navigator.userAgent || "")) {
+      var w0 = document.querySelector(".hero [data-dl='windows']");
+      var a0 = document.querySelector(".hero [data-dl='android']");
+      if (w0 && a0) {
+        w0.classList.replace("btn-main", "btn-alt");
+        a0.classList.replace("btn-alt", "btn-main");
+        a0.parentNode.insertBefore(a0, w0);
+      }
+    }
+
     /* No Linux, o .deb vira o botão principal da abertura. */
     var ua = navigator.userAgent || "";
     if (/Linux/.test(ua) && !/Android/.test(ua)) {

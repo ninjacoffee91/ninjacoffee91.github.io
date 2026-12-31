@@ -24,11 +24,11 @@
 <meta property="og:image:alt" content="CodeDock window with projects on the left and a Claude Code permission request waiting for an answer. Text: All your Claude Code projects in one window.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.png">
-<script src="../../assets/apoio.js?v=20261230b"></script>
-<script src="../../assets/common.js?v=20261230b"></script>
-<link rel="stylesheet" href="../assets/site.css?v=20261230b">
-<link rel="stylesheet" href="../../assets/familia.css?v=20261230b">
-<script src="../assets/site.js?v=20261230b"></script>
+<script src="../../assets/apoio.js?v=20261231b"></script>
+<script src="../../assets/common.js?v=20261231b"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20261231b">
+<link rel="stylesheet" href="../../assets/familia.css?v=20261231b">
+<script src="../assets/site.js?v=20261231b"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -61,12 +61,12 @@
 <section class="doc">
   <div class="wrap">
     <h1>Privacy Policy</h1>
-    <p class="date">Last updated: December 27, 2026</p>
+    <p class="date">Last updated: December 31, 2026</p>
 
     <p>CodeDock is a desktop app for Windows and Linux that runs on your computer, with an Android app that controls it remotely. This policy explains what data it uses, where that data is kept and how you stay in control of it.</p>
 
     <h2>Data on your computer</h2>
-    <p>CodeDock reads the project folders and the conversation history that Claude Code (and, if you use it, the Antigravity CLI) already keeps on your computer, so it can list them and let you resume them. Your preferences (project order, favorites, names) are stored in a local settings file.</p>
+    <p>CodeDock reads the project folders and the conversation history that Claude Code (and, if you use it, the Antigravity CLI) already keeps on your computer, so it can list them and let you resume them. Your preferences (project order, favorites, names) are stored in a local settings file. Text and attachments you did not send are kept only on your computer, for up to 30 days, so they come back to the box after you close CodeDock.</p>
     <p>If you turn on the conversation archive, CodeDock keeps a compressed copy of your conversations in a folder on your computer. Those copies never go to Google Drive or anywhere else. None of this data is sent to the developer.</p>
 
     <h2>Google Drive sync</h2>
@@ -81,15 +81,20 @@
 
     <h2>Access between your computers</h2>
     <p>CodeDock can open the projects of another computer that also runs CodeDock. This feature is off by default. When you turn it on, the connection goes from one CodeDock to the other, encrypted, over your network or your VPN, and only accepts devices paired with a code you generate yourself. Nothing passes through developer servers.</p>
+    <p>Paired devices can also download files from your projects and send files, which arrive in the <code>Downloads/CodeDock</code> folder and never replace another file. Files that usually hold passwords or keys are refused by name. You can turn this off in "Access to this computer" and limit it per project.</p>
+
+    <h2>Phone notices (optional)</h2>
+    <p>If you turn on phone notices, CodeDock sends the ntfy service (<a href="https://ntfy.sh">ntfy.sh</a>, or the server you choose) a generic text, with no project, chat or account name. The service sees your IP address and the time. It is off by default.</p>
 
     <h2>CodeDock for Android</h2>
     <p>The app is a remote control for CodeDock on your computer. It connects only to the computer you paired, over your network or your VPN, with an encrypted connection. There is no server of ours in between, and nothing is sent to the developer.</p>
-    <p>The device keeps: the computer's address, name and ID, and the pairing key, encrypted by Android; your preferences; the message draft; and a technical log, without messages, codes or keys. Photos and files you attach stay in a temporary copy, deleted after sending or within 24 hours. Conversations are read from the computer. This data is not included in Android backups.</p>
+    <p>The device keeps: the computer's address, name and ID, and the pairing key, encrypted by Android; your preferences; the message draft; and a technical log, without messages, codes or keys. Photos and files you attach stay in a temporary copy, deleted after sending or within 24 hours. Conversations are read from the computer. Files you download go to Downloads, in the CodeDock folder (on Android 8 and 9, in the app's own folder). This data is not included in Android backups.</p>
+    <p>The app asks for internet, network state, fingerprint and, for the "Install" button, permission to install apps, used only when you tap it.</p>
     <p>The paired computer receives what you write and attach, your commands, and the device's make and model, so it can show up in the list of paired devices. To delete everything, remove the device in CodeDock on the computer and uninstall the app.</p>
 
     <h2>What CodeDock does not do</h2>
     <ul>
-      <li>It does not send your data to the developer or to third parties.</li>
+      <li>It does not send your data to the developer or to third parties. The only exception is the optional phone notice described above, which sends only a generic text to ntfy.</li>
       <li>It does not sell or share your data, or use it for advertising.</li>
       <li>It does not use Google data to train artificial intelligence models.</li>
       <li>It does not collect usage statistics or use trackers.</li>
