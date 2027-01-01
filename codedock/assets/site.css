@@ -645,6 +645,61 @@ section { padding: clamp(4rem, 9vw, 7rem) 0; }
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+/* Agentes de código compatíveis */
+.agents { background: var(--paper); }
+.agent-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 1.6rem); }
+.agent-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--signal);
+  border-radius: 10px;
+  padding: 1.4rem 1.4rem 1.5rem;
+}
+.agent-card.soon { border-top-color: var(--faint); border-style: dashed; border-top-style: solid; background: transparent; }
+.agent-state {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  color: var(--app-live);
+  border: 1px solid currentColor;
+}
+.agent-card.soon .agent-state { color: var(--ink-muted); }
+.agent-card h3 { margin-top: 0.9rem; }
+.agent-by { color: var(--ink-muted); font-size: 0.95rem; margin-top: 0.3rem; }
+.agent-card ul { margin: 1rem 0 0; padding-left: 1.1rem; }
+.agent-card li { margin: 0.3rem 0; }
+.agent-card li::marker { color: var(--marker); }
+.agent-card .soon-text { margin-top: 1rem; color: var(--ink-muted); }
+.handoff {
+  list-style: none;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.6rem);
+  counter-reset: passo;
+}
+.handoff li { counter-increment: passo; border-left: 3px solid var(--signal); padding-left: 1.1rem; }
+.handoff li::before {
+  content: counter(passo);
+  display: block;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--signal);
+  margin-bottom: 0.4rem;
+}
+:root[data-theme="light"] .handoff li::before { color: #B8860B; }
+.handoff b { display: block; font-size: 1.15rem; margin-bottom: 0.3rem; }
+.handoff span { color: var(--ink-muted); }
+.agents-note { margin-top: 1.8rem; color: var(--ink-muted); font-size: 0.95rem; max-width: 52rem; }
+@media (max-width: 52rem) { .agent-cards, .handoff { grid-template-columns: 1fr; } }
+
 .compare { background: var(--paper); }
 .table-wrap { overflow-x: auto; }
 .vs {
